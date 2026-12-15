@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>KYCR Learning Companion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a private-bank "vault" hero with a live guilloché engraving, then a sticky ledger-tab nav that switches between study rooms. */
+:root{
+  --paper:#F2F5F3; --card:#FFFFFF; --ink:#10231C; --muted:#56685F; --line:#D2DCD6; --soft:#E6EEEA;
+  --vault:#0E3A2D; --vault-2:#0A2C22; --on-vault:#EEF4F0; --on-vault-muted:#A9C2B6;
+  --brass:#A9741F; --brass-ink:#7A520F; --brass-soft:#F3E7CF;
+  --ok:#2C7A4B; --ok-soft:#DDF0E3; --warn:#A8690F; --warn-soft:#F8EBCF; --bad:#B23A3A; --bad-soft:#F7DEDC; --info:#2D5F86; --info-soft:#DDE9F3;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0B1411; --card:#111D19; --ink:#E4EDE8; --muted:#93A69D; --line:#22352D; --soft:#16251F;
+  --vault:#0B3226; --vault-2:#07241B; --on-vault:#EEF4F0; --on-vault-muted:#A0BBAE;
+  --brass:#D9A84E; --brass-ink:#E8C27A; --brass-soft:#2E2512;
+  --ok:#5BBF83; --ok-soft:#14301F; --warn:#E0A64A; --warn-soft:#33270F; --bad:#EE7B73; --bad-soft:#3A1816; --info:#7DB2DC; --info-soft:#132838;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0B1411; --card:#111D19; --ink:#E4EDE8; --muted:#93A69D; --line:#22352D; --soft:#16251F;
+  --vault:#0B3226; --vault-2:#07241B; --on-vault:#EEF4F0; --on-vault-muted:#A0BBAE;
+  --brass:#D9A84E; --brass-ink:#E8C27A; --brass-soft:#2E2512;
+  --ok:#5BBF83; --ok-soft:#14301F; --warn:#E0A64A; --warn-soft:#33270F; --bad:#EE7B73; --bad-soft:#3A1816; --info:#7DB2DC; --info-soft:#132838;
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--vault-2)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+.mono,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
+a{color:var(--brass-ink)}
+
+/* HERO */
+.hero{background:radial-gradient(120% 140% at 85% 10%,var(--vault) 0%,var(--vault-2) 70%);color:var(--on-vault);position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero .wrap{position:relative;padding-block:44px 34px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.hero .eyebrow{color:#E2B762}
+.book{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,5.2vw,58px);letter-spacing:-.02em;line-height:1.02;margin-top:10px}
+.book span{display:block;color:#E2B762;font-weight:500}
+.chap{display:flex;gap:14px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.chap .n{font-family:var(--f-display);font-weight:800;font-size:44px;line-height:1;color:var(--vault-2);background:#E2B762;width:64px;height:64px;display:grid;place-items:center;border-radius:50%}
+.chap h2{font-size:22px;font-weight:700}
+.chap p{color:var(--on-vault-muted);font-size:14px}
+.hero-card{background:rgba(5,25,18,.55);border:1px solid rgba(226,183,98,.35);border-radius:14px;padding:18px;backdrop-filter:blur(6px)}
+.hero-card .row{display:flex;align-items:center;gap:16px}
+.ring{width:84px;height:84px;flex:none}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:rgba(255,255,255,.12)}
+.ring .fg{stroke:#E2B762;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring text{fill:var(--on-vault);font-family:var(--f-mono);font-size:18px}
+.hero-card small{color:var(--on-vault-muted);display:block}
+.hero-card .k{font-family:var(--f-display);font-size:18px;font-weight:700}
+.ai-pill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--on-vault)}
+.dot{width:8px;height:8px;border-radius:50%;background:#E2B762}
+.dot.on{background:#6FD39A;box-shadow:0 0 0 4px rgba(111,211,154,.2)}
+.dot.off{background:#C9A4A0}
+.targets{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.targets span{font-size:12.5px;border:1px solid rgba(226,183,98,.4);color:var(--on-vault);padding:4px 10px;border-radius:99px}
+
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--vault-2);border-bottom:1px solid rgba(226,183,98,.25)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:0}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--on-vault-muted);font-size:14px;font-weight:500;padding:13px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.nav a:hover{color:var(--on-vault)}
+.nav a[aria-current="page"]{color:#fff;border-bottom-color:#E2B762}
+.nav a .t{font-family:var(--f-mono);font-size:11px;color:#E2B762;margin-right:6px}
+
+main .wrap{padding-block:34px 70px}
+.view{display:grid;gap:26px}
+.vhead{display:grid;gap:8px;max-width:760px}
+.vhead h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.015em}
+.vhead p{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500}
+.btn:hover{border-color:var(--brass)}
+.btn.primary{background:var(--vault);color:var(--on-vault);border-color:var(--vault)}
+.btn.primary:hover{background:var(--vault-2)}
+.btn.brass{background:var(--brass);color:#fff;border-color:var(--brass)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--brass);color:var(--brass-ink)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:5px;background:var(--soft);color:var(--muted)}
+
+/* OVERVIEW */
+.dims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.dim{padding:22px 20px;border-right:1px solid var(--line);display:grid;gap:10px;align-content:start;text-decoration:none;color:inherit;position:relative}
+.dim:last-child{border-right:0}
+.dim:hover{background:var(--soft)}
+.dim .step{font-family:var(--f-mono);font-size:12px;color:var(--brass-ink)}
+.dim h3{font-size:20px}
+.dim ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.dim .bar{height:4px;background:var(--soft);border-radius:4px;overflow:hidden}
+.dim .bar i{display:block;height:100%;background:var(--brass);width:0;transition:width .5s}
+.flow-arrow{position:absolute;right:-11px;top:26px;width:20px;height:20px;background:var(--card);border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--brass-ink);z-index:1}
+.kyc-vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.kyc-vs div{padding:18px}
+.kyc-vs div:first-child{background:var(--soft)}
+.kyc-vs div:last-child{background:var(--brass-soft)}
+.kyc-vs h4{font-size:16px;margin-bottom:6px}
+.quote{font-family:var(--f-display);font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.3;border-left:4px solid var(--brass);padding-left:18px}
+.quote small{display:block;font-family:var(--f-body);font-size:13px;color:var(--muted);margin-top:8px}
+
+/* LEARN */
+.learn{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);display:grid;gap:2px;font-size:13.5px;max-height:calc(100vh - 90px);overflow:auto}
+.toc a{text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:6px;display:flex;gap:8px;align-items:baseline}
+.toc a:hover{background:var(--soft);color:var(--ink)}
+.toc a.d{color:var(--ink);font-weight:600;margin-top:8px}
+.toc a .ck{margin-left:auto;color:var(--ok);font-size:12px}
+.toc a .mono{font-size:11.5px;color:var(--brass-ink)}
+.sec{scroll-margin-top:80px;display:grid;gap:12px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.sec + .sec{padding-top:26px}
+.sec .h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.sec .h .mono{color:var(--brass-ink);font-size:13px}
+.sec h3{font-size:23px}
+.sec.dimhead h3{font-size:30px;font-weight:800}
+.prose{display:grid;gap:10px;max-width:72ch}
+.prose ul,.prose ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.formula{font-family:var(--f-mono);background:var(--soft);border:1px dashed var(--line);border-radius:8px;padding:10px 14px;display:inline-block;font-size:14px}
+.callout{background:var(--brass-soft);border-radius:8px;padding:12px 14px;font-size:14.5px}
+.illus{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--card);display:grid;gap:6px;font-size:14.5px}
+.illus b.t{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-ink)}
+.sec-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.done-btn[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:13px}
+tr:last-child td{border-bottom:0}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+
+/* REPORT CARD */
+.rc{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;align-items:start}
+.form{display:grid;gap:12px}
+.field{display:grid;gap:4px}
+.field label{font-size:13px;color:var(--muted)}
+.field input,.field select{border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:8px 10px;font-family:var(--f-mono);font-size:14px;width:100%}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 20px;background:var(--soft);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sheet-head h3{font-size:20px}
+.gpa{display:flex;gap:6px}
+.gpa span{font-family:var(--f-mono);font-size:12px;padding:3px 8px;border-radius:5px}
+.subj{display:grid;grid-template-columns:minmax(0,1.3fr) 120px minmax(0,1fr) 120px;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line);align-items:center}
+.subj:last-child{border-bottom:0}
+.subj h4{font-size:16px}
+.subj .what{font-size:12.5px;color:var(--muted)}
+.subj .val{font-family:var(--f-mono);font-size:20px;font-weight:500}
+.subj .rng{font-size:12.5px;color:var(--muted)}
+.gauge{height:6px;border-radius:6px;background:var(--soft);position:relative;margin-top:6px;overflow:hidden}
+.gauge i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.grade{justify-self:start;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.04em;padding:4px 10px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
+.g-ok{background:var(--ok-soft);color:var(--ok)}.g-warn{background:var(--warn-soft);color:var(--warn)}.g-bad{background:var(--bad-soft);color:var(--bad)}.g-info{background:var(--info-soft);color:var(--info)}
+.fill-ok{background:var(--ok)}.fill-warn{background:var(--warn)}.fill-bad{background:var(--bad)}
+.plan{display:grid;gap:10px;padding:18px 20px;border-top:1px solid var(--line)}
+.plan ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.surplus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--soft);border-radius:10px;padding:12px 14px}
+.stat small{display:block;color:var(--muted);font-size:12px}
+.stat b{font-family:var(--f-mono);font-size:20px;font-weight:500}
+
+/* RECKONER */
+.heat{border-collapse:separate;border-spacing:2px;font-family:var(--f-mono);font-size:12.5px;width:auto}
+.heat th,.heat td{border:0;padding:6px 7px;text-align:center;border-radius:4px}
+.heat th{background:transparent;color:var(--muted);font-weight:500}
+.heat td{cursor:pointer;color:var(--ink)}
+.heat td.sel{outline:2px solid var(--ink);outline-offset:-1px;font-weight:700}
+.heat td.hl{box-shadow:inset 0 0 0 1px var(--brass)}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+
+/* MATRICES */
+.om{border-collapse:separate;border-spacing:3px;width:auto}
+.om th,.om td{border:0;border-radius:6px;text-align:center;padding:0}
+.om th{background:transparent;font-size:12.5px;color:var(--muted);padding:6px}
+.om td button{width:74px;height:58px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer;font-family:var(--f-display);font-size:18px;font-weight:700;position:relative}
+.om td button sub{font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted)}
+.om td button:hover,.om td button.sel{border-color:var(--brass);background:var(--brass-soft)}
+.om td button.diag{background:var(--soft)}
+.tpm{display:grid;grid-template-columns:90px repeat(3,minmax(0,1fr));gap:6px}
+.tpm .hd{font-size:12.5px;color:var(--muted);display:grid;place-items:center;text-align:center}
+.tpm button{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:12px 8px;cursor:pointer;display:grid;gap:2px;text-align:center}
+.tpm button b{font-family:var(--f-display);font-size:18px}
+.tpm button small{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.tpm button.sel{border-color:var(--brass);background:var(--brass-soft)}
+.goal-list{display:grid;gap:8px}
+.goal{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--soft);border-radius:8px;padding:8px 10px;font-size:14px}
+.goal .o{font-family:var(--f-mono);font-size:12px;color:var(--brass-ink)}
+
+/* RISK */
+.risk-band{display:grid;grid-template-columns:24fr 24fr 24fr 48fr;border-radius:8px;overflow:hidden;font-size:12.5px;text-align:center}
+.risk-band div{padding:10px 4px;color:#fff}
+.slider{width:100%;accent-color:var(--brass)}
+
+/* PRACTICE */
+.mcq{display:grid;gap:10px}
+.mcq .q{font-weight:600}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:14.5px}
+.opt .l{font-family:var(--f-mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--brass)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.expl{font-size:14px;color:var(--muted);border-left:3px solid var(--brass);padding-left:12px}
+.score-strip{display:flex;gap:4px;flex-wrap:wrap}
+.score-strip i{width:22px;height:8px;border-radius:3px;background:var(--soft)}
+.score-strip i.r{background:var(--ok)}.score-strip i.w{background:var(--bad)}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:10px;resize:vertical}
+
+/* TUTOR */
+.tutor{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:min(72vh,720px);min-height:460px}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chat-head b{font-family:var(--f-display);font-size:17px}
+.log{overflow-y:auto;padding:16px;display:grid;gap:14px;align-content:start}
+.msg{max-width:88%;padding:10px 14px;border-radius:12px;font-size:14.8px;display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
+.msg.me{justify-self:end;background:var(--vault);color:var(--on-vault);border-bottom-right-radius:3px}
+.msg.ai{justify-self:start;background:var(--soft);border-bottom-left-radius:3px}
+.msg.sys{justify-self:stretch;max-width:none;background:var(--brass-soft);font-size:14px}
+.msg ul,.msg ol{margin:0;padding-left:20px}
+.msg code{font-family:var(--f-mono);font-size:13px;background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}
+.msg .src{font-size:12px;color:var(--muted)}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.composer textarea{min-height:44px;height:44px;flex:1}
+.side{display:grid;gap:14px}
+.side h4{font-size:15px;margin-bottom:8px}
+.mode{display:grid;gap:6px}
+.mode label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+.thinking{display:inline-flex;gap:4px}
+.thinking i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+.thinking i:nth-child(2){animation-delay:.15s}.thinking i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,100%{opacity:.25}50%{opacity:1}}
+.foot{border-top:1px solid var(--line);padding-block:22px;color:var(--muted);font-size:13px}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:8px;font-size:14px;z-index:20}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .dims{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dim:nth-child(2){border-right:0}.dim:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .flow-arrow{display:none}
+  .learn,.rc,.rk,.tutor{grid-template-columns:1fr}
+  .toc{position:static;max-height:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .dims,.grid2,.grid3,.grid4,.kyc-vs,.surplus{grid-template-columns:1fr}
+  .dim{border-right:0;border-bottom:1px solid var(--line)}
+  .subj{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .subj .rngcol{grid-column:1/-1}
+  .toc{grid-template-columns:1fr}
+  .om td button{width:52px;height:46px;font-size:15px}
+  .tpm{grid-template-columns:64px repeat(3,minmax(0,1fr))}
+  .msg{max-width:96%}
+}
+</style>
+<style>
+/* Chapter 5 additions: asset map, deposit lab, bond lab, alternatives lab */
+.view > *,.grid2 > *{min-width:0}
+.grade.wrap{white-space:normal}
+.amap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.chart svg{width:100%;height:auto;display:block}
+.chart .ax{stroke:var(--line);stroke-width:1}
+.chart .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.chart text{font-family:var(--f-mono);font-size:10px;fill:var(--muted)}
+.chart .pt{cursor:pointer}
+.chart .pt circle{stroke:var(--card);stroke-width:2}
+.chart .pt text{font-family:var(--f-body);font-size:10.5px;fill:var(--ink);pointer-events:none}
+.chart .pt.sel circle{stroke:var(--ink);stroke-width:2.5}
+.chart .pt.dim{opacity:.22}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.prof{display:grid;gap:10px}
+.prof dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}
+.prof dt{color:var(--muted)}
+.prof dd{margin:0;font-weight:500}
+.lev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:8px;padding:3px;background:var(--paper)}
+.seg button{flex:1 1 auto;border:0;background:transparent;padding:6px 8px;border-radius:6px;font-size:13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--vault);color:var(--on-vault)}
+.fitlist{display:grid;gap:6px}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:8px;background:var(--soft);font-size:14px}
+.fit small{display:block;color:var(--muted);font-size:12.5px}
+.sortable th{cursor:pointer;user-select:none;white-space:nowrap}
+.sortable th:hover{color:var(--brass-ink)}
+.sortable tr.hl td{background:var(--brass-soft)}
+.lvl{display:inline-block;font-family:var(--f-mono);font-size:11.5px;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.dl{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;align-items:start}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs .stat b{font-size:22px}
+.vs .stat.win{outline:2px solid var(--ok);outline-offset:-2px}
+.growth svg{width:100%;height:auto}
+.growth text{font-family:var(--f-mono);font-size:10px;fill:var(--muted)}
+.po-filter{display:flex;gap:6px;flex-wrap:wrap}
+.po-filter button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
+.po-filter button[aria-pressed="true"]{background:var(--vault);color:var(--on-vault);border-color:var(--vault)}
+tr[hidden]{display:none!important}
+.risks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.risk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.risk .mono{font-size:11px;color:var(--brass-ink)}
+.risk b{font-family:var(--f-display);font-size:15px}
+.risk p{font-size:13px;color:var(--muted)}
+.bl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.range{display:grid;gap:4px}
+.range label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.range label b{font-family:var(--f-mono);color:var(--ink);font-weight:500}
+.classes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cls{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px;align-content:start}
+.cls h4{font-size:15px}
+.cls .mono{font-size:11px;color:var(--brass-ink)}
+.cls ul{margin:0;padding-left:16px;font-size:13px;display:grid;gap:3px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.step{background:var(--card);padding:12px;border-right:1px solid var(--line);display:grid;gap:4px;align-content:start;cursor:pointer;text-align:left;border-top:0;border-bottom:0;border-left:0}
+.step:last-child{border-right:0}
+.step .mono{font-size:11px;color:var(--brass-ink)}
+.step b{font-family:var(--f-display);font-size:14px}
+.step.on{background:var(--brass-soft)}
+.wf{display:grid;gap:8px}
+.tr{display:grid;grid-template-columns:110px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:13.5px}
+.tr .bar{height:26px;border-radius:6px;background:var(--soft);position:relative;overflow:hidden}
+.tr .bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;transition:width .3s}
+.tr .bar s{position:absolute;inset:0 0 0 auto;background:repeating-linear-gradient(45deg,var(--bad-soft) 0 6px,transparent 6px 12px);text-decoration:none}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.flow span{background:var(--soft);border-radius:6px;padding:5px 10px}
+.flow i{color:var(--brass-ink);font-style:normal}
+@media (max-width:980px){.amap,.dl,.bl{grid-template-columns:1fr}.risks{grid-template-columns:repeat(2,minmax(0,1fr))}.classes{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.step:nth-child(3){border-right:0}.step:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+@media (max-width:640px){.lev,.vs,.risks,.classes{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}.tr{grid-template-columns:80px minmax(0,1fr) 90px}}
+/* Chapter 4 additions: KYCR labs, report card, goal planner, risk analyzer */
+.lc svg,.fun svg,.donuts svg{width:100%;height:auto;display:block}
+.lc text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.lc .ax{stroke:var(--line);stroke-width:1}
+.lc .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.lc path.ln{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.lc .lbl{font-family:var(--f-body);font-size:11.5px}
+.steps2{font-family:var(--f-mono);font-size:13px;background:var(--soft);border-radius:8px;padding:10px 12px;display:grid;gap:3px;overflow-x:auto}
+.steps2 b{font-weight:600;color:var(--ink)}
+.ed input,.ed select{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:5px 6px;font-family:var(--f-mono);font-size:12.5px;width:100%;min-width:52px}
+.ed td,.ed th{padding:5px 6px;vertical-align:middle}
+.ed td.n{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+.ed tr.in td{background:var(--ok-soft)}
+.ed tr.out td{opacity:.6}
+.ed tfoot td{font-weight:600;background:var(--soft)}
+.pane[hidden]{display:none!important}
+.bars{display:grid;gap:6px}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 86px;gap:10px;align-items:center;font-size:13px}
+.bars .t{height:20px;background:var(--soft);border-radius:6px;overflow:hidden;position:relative}
+.bars .t i{display:block;height:100%;border-radius:6px;transition:width .3s}
+.bars .t s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bars .num{text-align:right}
+.verdict{font-family:var(--f-display);font-size:22px}
+@media (max-width:640px){.bars div{grid-template-columns:84px minmax(0,1fr) 70px}}
+.cmt{border-left:3px solid var(--info);background:var(--info-soft);border-radius:0 8px 8px 0;padding:10px 12px;font-size:14px;margin:10px 0}
+.cmt .h{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--info);margin-bottom:3px}
+.cmtlist{display:grid;gap:8px}
+.cmtlist .cmt{margin:0}
+.triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.triad div{background:var(--soft);border-radius:10px;padding:12px;display:grid;gap:4px;font-size:13.5px}
+.triad b{font-family:var(--f-display);font-size:16px}
+.rpt{display:grid;gap:12px}
+#mcqs .mcq{align-content:start}
+.tl svg{width:100%;height:auto;display:block}
+.tl text{font-family:var(--f-mono);font-size:11.5px;fill:var(--muted)}
+.tl .big{font-family:var(--f-display);font-size:17px;fill:var(--ink)}
+.tl .ax{stroke:var(--line);stroke-width:2}
+.xl{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-family:var(--f-mono);font-size:13px;background:var(--paper)}
+.xl span{padding:8px 10px;background:var(--soft);color:var(--muted);font-style:italic;border-right:1px solid var(--line)}
+.xl code{padding:8px 10px;overflow-x:auto;white-space:nowrap;flex:1;min-width:0}
+.tvres{display:grid;gap:2px}
+.tvres small{color:var(--muted);font-size:12.5px}
+.tvres b{font-family:var(--f-mono);font-size:30px;font-weight:500;line-height:1.15;overflow-wrap:anywhere}
+.field input:disabled{opacity:.55;background:var(--soft)}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.triad{grid-template-columns:1fr}.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}.steps.four .step{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}}
+.edl{margin:6px 0 0;padding-left:18px;display:grid;gap:5px}
+.edl s{color:var(--muted)}
+.edl b{font-weight:600}
+.wheel svg{width:100%;height:auto;display:block}
+.wheel .nd{cursor:pointer}
+.wheel .nd circle{stroke:var(--card);stroke-width:3}
+.wheel .nd.on circle{stroke:var(--ink);stroke-width:3}
+.wheel text{font-family:var(--f-display);font-size:13px;fill:#fff}
+.wheel .num{font-family:var(--f-mono);font-size:10.5px;fill:rgba(255,255,255,.85)}
+.wheel .arc{fill:none;stroke:var(--line);stroke-width:2.5}
+.wheel .ctr{font-family:var(--f-display);font-size:15px;fill:var(--ink)}
+.wheel .ctr2{font-family:var(--f-mono);font-size:10.5px;fill:var(--muted)}
+.sc svg{width:100%;height:auto;display:block}
+.sc text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.sc .dot{cursor:pointer}
+.sc .lb{font-family:var(--f-body);font-size:11px;fill:var(--ink)}
+.atbl tr{cursor:pointer}
+.atbl tr.off td{opacity:.45}
+.atbl tr.sel td{background:var(--brass-soft)}
+.pips{letter-spacing:2px;color:var(--brass-ink);font-family:var(--f-mono)}
+.dims8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dims8 div{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px;display:grid;gap:3px}
+.dims8 b{font-size:14px}
+.flag{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;padding:8px 12px;font-size:14px}
+@media (max-width:980px){.dims8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.field textarea{border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:8px 10px;font:inherit;font-size:14px;width:100%;resize:vertical;color:inherit}
+.vfmini svg,.bmap svg{width:100%;height:auto;display:block}
+.vfmini text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.bmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bmap button{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:12px 10px;text-align:left;cursor:pointer;display:grid;gap:3px;font:inherit;color:inherit;min-height:76px}
+.bmap button b{font-family:var(--f-display);font-size:15px}
+.bmap button small{font-size:12px;color:var(--muted)}
+.bmap button.on{border-color:var(--brass);background:var(--brass-soft)}
+.bmap button:hover{border-color:var(--brass)}
+.bxgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bxgrid button{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:9px 11px;text-align:left;cursor:pointer;font:inherit;color:inherit;display:grid;gap:2px}
+.bxgrid button b{font-size:14px}
+.bxgrid button small{font-family:var(--f-mono);font-size:10.5px;color:var(--brass-ink);letter-spacing:.04em}
+.bxgrid button.on{border-color:var(--brass);background:var(--brass-soft)}
+.bxgrid button[hidden]{display:none}
+.say{font-style:italic;border-left:3px solid var(--brass);padding:4px 10px;background:var(--card);border-radius:0 8px 8px 0;font-size:14px}
+.dl2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.aq-side{position:sticky;top:64px;display:grid;gap:12px}
+.qz{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.qz.done{border-color:var(--brass)}
+.qz h4{font-size:14.5px;font-weight:600;font-family:var(--f-body)}
+.qz h4 span{font-family:var(--f-mono);color:var(--brass-ink);font-size:12px;margin-right:6px}
+.qz label{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;font-size:14px;padding:6px 8px;border-radius:7px;cursor:pointer}
+.qz label:hover{background:var(--soft)}
+.qz label.on{background:var(--brass-soft)}
+.qz label .pt{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.qz .why{font-size:13px;color:var(--muted)}
+.aqg svg{width:100%;height:auto;display:block}
+.aqg text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.aqg .big{font-family:var(--f-display);font-size:30px;fill:var(--ink)}
+.g3s .stat b{font-size:17px}
+.cklist{display:grid;gap:6px}
+.ck{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.ck b{font-size:14px}
+.ck small{display:block;font-size:12.5px;color:var(--muted)}
+.ck .seg{flex-wrap:nowrap}
+.ck .seg button{flex:0 0 auto;padding:4px 9px;font-size:12.5px}
+.ck.skip{border-color:var(--warn);background:var(--warn-soft)}
+.ck.done{border-color:var(--ok)}
+.ck .seg button[data-s="skip"][aria-pressed="true"]{background:var(--warn);color:#fff}
+.ck .seg button[data-s="done"][aria-pressed="true"]{background:var(--ok);color:#fff}
+.jr{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13.5px;display:grid;gap:4px}
+.jr b{font-size:14px}
+.jr .x{justify-self:end}
+@media (max-width:980px){.dl2{grid-template-columns:1fr}.aq-side{position:static}.bmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.bxgrid{grid-template-columns:1fr}.ck{grid-template-columns:1fr}.qz label{grid-template-columns:auto 1fr}.qz label .pt{grid-column:2}}
+.rmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rmap button{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px;text-align:left;cursor:pointer;display:grid;gap:2px;font:inherit;color:inherit}
+.rmap button b{font-family:var(--f-display);font-size:15px}
+.rmap button small{font-size:11.5px;color:var(--muted)}
+.rmap button.on{border-color:var(--brass);background:var(--brass-soft)}
+.rmap button:hover{border-color:var(--brass)}
+.steps.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:980px){.steps.two{grid-template-columns:repeat(2,minmax(0,1fr))}.steps.two .step{border-bottom:0!important}}
+@media (max-width:640px){.rmap{grid-template-columns:repeat(2,minmax(0,1fr))}.steps.two .step{border-bottom:1px solid var(--line)!important}}
+.tbl-wrap td.n{white-space:nowrap}
+.field-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#fs-data input{min-width:64px}
+#fs-tab small{font-family:var(--f-mono);font-size:11px}
+#ov-m{flex-wrap:wrap}
+@media (max-width:640px){.field-row.three{grid-template-columns:1fr}}
+.gp{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 40%,transparent)}
+.gp.big{font-size:14px;padding:5px 14px}
+.rcmini{display:grid;gap:6px}
+.rcrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.rcplan{margin:6px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.steps.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:980px){.steps.five{grid-template-columns:repeat(3,minmax(0,1fr))}.steps.five .step{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}}
+@media (max-width:640px){.steps.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hm{display:block;padding:2px 3px;border-radius:4px;background:color-mix(in srgb,var(--brass) var(--a),transparent);font-family:var(--f-mono);font-size:11.5px;text-align:center}
+.hm.on{outline:2px solid var(--ink);font-weight:700}
+#rl-body td.n{padding:3px 2px}
+.om{display:grid;grid-template-columns:58px repeat(5,minmax(0,1fr));gap:4px}
+.om.tp{grid-template-columns:70px repeat(3,minmax(0,1fr))}
+.omh{font-size:12px;font-weight:600;text-align:center;display:grid;align-content:end;color:var(--muted)}
+.omh small{font-weight:400;font-size:10px}
+.omh.r{align-content:center;text-align:left}
+.omc{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:10px 2px;font:600 15px var(--f-display);color:var(--ink);cursor:pointer}
+.omc sub{font-size:10px;font-family:var(--f-mono);color:var(--muted)}
+.omc.d{background:var(--soft)}
+.omc:hover{border-color:var(--brass)}
+.omc.on{background:var(--brass);border-color:var(--brass);color:#fff}.omc.on sub{color:#fff}
+.tpc{border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-height:62px;display:grid;gap:3px;align-content:start;font-size:12.5px}
+.tpc .mono{font-size:10.5px;color:var(--muted)}
+.tpc.on{border-color:var(--brass);background:var(--brass-soft)}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 64px 104px 34px;gap:6px;align-items:center}
+.grow.hd{font-size:12px;color:var(--muted);font-weight:600}
+.grow input,.grow select{width:100%;min-width:0;font:inherit;font-size:14px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.gord{margin:6px 0 0;padding-left:22px;display:grid;gap:4px;font-size:14px}
+.gord .mono{font-size:11.5px;color:var(--brass-ink)}.gord small{color:var(--muted)}
+.ra-start{display:grid;gap:14px}
+.ra-prog{display:grid;gap:6px}.ra-prog .mono{font-size:12px;color:var(--muted)}
+.ra-prog .t{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.ra-prog .t i{display:block;height:100%;background:var(--brass);transition:width .3s}
+.ra-dots{display:flex;flex-wrap:wrap;gap:4px}
+.ra-dots button{width:28px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--paper);font:11px var(--f-mono);color:var(--muted);cursor:pointer;padding:0}
+.ra-dots button.a{background:var(--brass-soft);border-color:var(--brass);color:var(--ink)}
+.ra-dots button.c{outline:2px solid var(--ink)}
+.ra-q{font-family:var(--f-body);font-size:17px;font-weight:600;line-height:1.45;display:grid;gap:4px}
+.ra-q .mono{font-size:12px;color:var(--brass-ink)}
+.ra-opts{display:grid;gap:6px}
+.ra-opts button{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 12px;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer}
+.ra-opts button .k{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:11px var(--f-mono);color:var(--muted)}
+.ra-opts button:hover{border-color:var(--brass)}
+.ra-opts button.on{border-color:var(--brass);background:var(--brass-soft)}
+.ra-opts button.on .k{background:var(--brass);border-color:var(--brass);color:#fff}
+.ra-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ra-nav .btn[disabled]{opacity:.45;cursor:not-allowed}
+.ra-res{display:grid;gap:14px}
+.ra-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ra-fix{font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
+.ai-note p{font-size:14px;margin:6px 0 0}
+#printArea{display:none}
+@media print{html.printing body>*:not(#printArea){display:none!important}html.printing #printArea{display:block!important}html.printing body{background:#fff}}
+@media (max-width:640px){.om{grid-template-columns:40px repeat(5,minmax(0,1fr));gap:3px}.omc{padding:8px 0;font-size:13px}.om.tp{grid-template-columns:52px repeat(3,minmax(0,1fr))}.grow{grid-template-columns:minmax(0,1fr) 52px 92px 30px}#rc-f{grid-template-columns:1fr!important}.rcrow{grid-template-columns:minmax(0,1fr) auto}.rcrow .gp{grid-column:1/-1;justify-self:start}}
+</style>
+
+<header class="hero" id="top">
+  <canvas id="guilloche" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">AI-Enabled Learning Companion</div>
+      <h1 class="book">Wealth Management <span>&amp; Financial Planning Analytics</span></h1>
+      <div class="chap">
+        <div class="n">4</div>
+        <div><h2>Know Your Client Requirements (KYCR)</h2><p>Great advice starts with knowing the client far beyond KYC. Estimate a conservative surplus, grade a client on the five-ratio Financial Report Card, test borrowing against the DTI ready reckoner, map objectives and goal priorities, and run the Risk Analyzer from page 101 for a named client, ending in a downloadable risk tolerance report. Every reviewer correction is applied.</p></div>
+      </div>
+      <div class="targets" aria-label="Chapter targets">
+        <span>Understand the importance of Know Your Client Requirements (KYCR)</span><span>Identify the dimensions of personal information and financial assessment</span><span>Diagnose financial health using the Financial Report Card</span><span>Evaluate goal planning and feasibility</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="row">
+        <svg class="ring" viewBox="0 0 84 84" role="img" aria-label="Chapter progress">
+          <circle class="bg" cx="42" cy="42" r="36"></circle>
+          <circle class="fg" id="ringFg" cx="42" cy="42" r="36" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"></circle>
+          <text id="ringTxt" x="42" y="48" text-anchor="middle">0%</text>
+        </svg>
+        <div>
+          <small>Your chapter progress</small>
+          <div class="k" id="progLabel">Just getting started</div>
+          <small id="progDetail">0 of 0 sections · 0/15 MCQs</small>
+        </div>
+      </div>
+      <div class="ai-pill" id="aiPill"><span class="dot" id="aiDot"></span><span id="aiTxt">Connecting AI tutor…</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Companion sections">
+  <div class="wrap" id="navLinks">
+    <a href="#overview" data-v="overview"><span class="t">00</span>Overview</a>
+    <a href="#learn" data-v="learn"><span class="t">01</span>Read the Chapter</a>
+    <a href="#income" data-v="income"><span class="t">02</span>Income Lab</a>
+    <a href="#ratios" data-v="ratios"><span class="t">03</span>Report Card</a>
+    <a href="#goals" data-v="goals"><span class="t">04</span>Goal Planner</a>
+    <a href="#risk" data-v="risk"><span class="t">05</span>Risk Analyzer</a>
+    <a href="#practice" data-v="practice"><span class="t">06</span>Practice</a>
+    <a href="#tutor" data-v="tutor"><span class="t">AI</span>Ask the Tutor</a>
+  </div>
+</nav>
+
+<main><div class="wrap">
+
+<!-- OVERVIEW -->
+<section class="view" id="v-overview">
+  <div class="vhead">
+    <div class="eyebrow">Chapter 4 at a glance</div>
+    <h2>Know the client<br>before the product.</h2>
+    <p>KYC verifies who the client is. KYCR asks what the client has, owes, wants, fears and can realistically achieve, captured in a Client Information Form under four dimensions and turned into a diagnosis before a single rupee is invested.</p>
+  </div>
+  <div class="grid2" style="align-items:start">
+    <div class="card" style="display:grid;gap:12px">
+      <div><div class="eyebrow">Case study · Ms Kavya Reddy, 34</div><h3 style="font-size:19px;margin-top:4px">Two passes, two monitors, one caution</h3></div>
+      <div class="rcmini" id="ov-rc"></div>
+      <div class="callout">Protective subjects first: her <b>insurance</b> gap and <b>DTI</b> above the 0.52x ceiling come before trimming commitments.</div>
+      <button class="btn sm" data-go="ratios" data-load="kavya" style="justify-self:start">Build her report card →</button>
+    </div>
+    <div class="card" style="display:grid;gap:12px">
+      <div><div class="eyebrow">Risk Analyzer · the QR code on page 101</div><h3 style="font-size:19px;margin-top:4px">20 questions, 20 to 140 points, four bands</h3></div>
+      <div class="aqg" id="ov-band"></div>
+      <p style="font-size:14px;margin:0">Enter the client’s name, walk through the questionnaire one question at a time, and finish with a scored risk tolerance assessment the client can sign, downloadable as a report.</p>
+      <button class="btn sm primary" data-go="risk" style="justify-self:start">Assess a client →</button>
+    </div>
+  </div>
+  <p class="quote">“It is always wise for a wealth manager to do a conservative assessment of income and an aggressive assessment of expenses.”<small>Chapter 4 · 4.2.1</small></p>
+  <div class="dims" id="dims"></div>
+  <div class="grid4" id="startCards"></div>
+  <div class="card" style="display:grid;gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow">Review comments</div><h3 style="font-size:19px;margin-top:4px">Reviewer corrections and clarifications</h3></div><span class="tag">Shown in blue throughout</span></div><p style="font-size:14px;color:var(--muted)">The reviewed proof (V2) carries 49 annotations: wording changes, “five” not “six” ratios, the reviewed Monitor and Rebalance bands, the corrected 0.52x DTI ceiling in Kavya’s case, a needs-based caveat on the 10–20x insurance rule, revised MCQ 8, and requests to replace the Time Priority Matrix descriptions and the recap with attached files. The chapter text here uses the reviewed wording. Each comment shows the printed text (struck through) and its replacement, plus clarifications where the printed numbers or the Risk Analyzer sheet need attention, and also appears beside its section.</p><div class="cmtlist" id="cmtList"></div></div>
+</section>
+
+<!-- LEARN -->
+<section class="view" id="v-learn" hidden>
+  <div class="vhead">
+    <div class="eyebrow">01 · Read the Chapter</div>
+    <h2>The full chapter, section by section</h2>
+    <p>Mark each section once you understand it. Use <b>Explain</b> to have the tutor walk through it, or <b>Quiz me</b> for a fresh question on that section. Blue boxes are review comments on the printed text.</p>
+  </div>
+  <div class="learn">
+    <nav class="toc" id="toc" aria-label="Chapter contents"></nav>
+    <div id="sections"></div>
+  </div>
+</section>
+
+<!-- INCOME -->
+<section class="view" id="v-income" hidden>
+  <div class="vhead">
+    <div class="eyebrow">02 · Income Lab · 4.2.1 and 4.2.2</div>
+    <h2>What can the client safely commit?</h2>
+    <p>Estimate conservative income, aggressive expenses and the plannable surplus, then classify a balance sheet into financial and real assets and read its net worth.</p>
+  </div>
+  <div class="steps two" id="il-tabs" role="tablist"></div>
+  <div id="il-body"></div>
+</section>
+
+<!-- RATIOS -->
+<section class="view" id="v-ratios" hidden>
+  <div class="vhead">
+    <div class="eyebrow">03 · Financial Report Card · 4.2.3</div>
+    <h2>Grade the client across five subjects</h2>
+    <p>Fill in the client’s numbers, compare each ratio with its prudent range, and get a prioritised action plan you can download. Below, work each ratio on the chapter’s illustrations, including the full DTI ready reckoner.</p>
+  </div>
+  <div class="card" id="rc-card" style="display:grid;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow">Consolidated report card · Client Information Form</div><h3 style="font-size:19px;margin-top:4px" id="rc-title">Report card</h3></div><div class="presets" id="rc-pre"></div></div>
+    <div class="dl"><div class="form" id="rc-f" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div>
+      <div style="display:grid;gap:12px;min-width:0"><div class="tbl-wrap"><table id="rc-tab"></table></div><div><div class="eyebrow">Diagnosis and prioritised action plan</div><ol class="rcplan" id="rc-plan"></ol></div><div class="callout" id="rc-note"></div></div></div>
+    <div id="rc-cmt"></div>
+  </div>
+  <div class="vhead" style="margin-top:6px"><h2 style="font-size:26px">Ratio by ratio</h2><p>One tab per practice illustration; each has a Kavya preset for comparison.</p></div>
+  <div class="steps five" id="rl-tabs" role="tablist"></div>
+  <div id="rl-body"></div>
+</section>
+
+<!-- GOALS -->
+<section class="view" id="v-goals" hidden>
+  <div class="vhead">
+    <div class="eyebrow">04 · Goal Planner · 4.3</div>
+    <h2>Objectives, then order</h2>
+    <p>Pick the client’s primary and secondary objective on the 5 × 5 Objective Matrix, then list their goals with horizon and priority to see where each sits on the Time Priority Matrix and the order to plan them in.</p>
+  </div>
+  <div class="grid2" style="align-items:start">
+    <div class="card" style="display:grid;gap:12px"><div><div class="eyebrow">Objective Matrix (5 × 5)</div><h3 style="font-size:19px;margin-top:4px">Primary across, secondary down</h3></div><div class="om" id="om-grid"></div></div>
+    <div class="card" id="om-out" style="display:grid;gap:4px;align-content:start"></div>
+  </div>
+  <div class="card" id="tpm-card" style="display:grid;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow">Time Priority Matrix (3 × 3) · 4.3.3</div><h3 style="font-size:19px;margin-top:4px">The client’s goals</h3></div><div class="presets"><button class="btn sm" id="g-add">+ Add goal</button><button class="btn sm ghost" id="g-reset">Sample goals</button></div></div>
+    <div class="dl"><div style="display:grid;gap:6px"><div class="grow hd"><span>Goal</span><span>Years</span><span>Priority</span><span></span></div><div id="g-rows" style="display:grid;gap:6px"></div></div>
+      <div style="display:grid;gap:12px;min-width:0"><div class="om tp" id="tpm"></div><div><div class="eyebrow">Planning order</div><ol class="gord" id="g-order"></ol></div></div></div>
+    <div id="g-cmt"></div>
+  </div>
+</section>
+
+<!-- RISK -->
+<section class="view" id="v-risk" hidden>
+  <div class="vhead">
+    <div class="eyebrow">05 · Risk Analyzer · 4.2.4 and the questionnaire on page 101</div>
+    <h2>Assess a client’s risk tolerance</h2>
+    <p>The interactive version of the Sample Risk Assessment Questionnaire that the QR code on page 101 downloads. Start with the client’s name, answer the 20 questions, and download a signed-off risk tolerance assessment.</p>
+  </div>
+  <div class="dl2">
+    <div class="card ra-card" style="display:grid;gap:12px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="tag" id="ra-who">New client</span><span class="mono" style="font-size:12px;color:var(--muted)">Scored 1–7 per question · total 20–140</span></div><div id="ra-box" style="display:grid;gap:14px"></div></div>
+    <div class="aq-side"><div class="card" style="display:grid;gap:10px"><div class="eyebrow">Risk tolerance matrix</div><div class="aqg" id="ra-band-s"></div><div class="tbl-wrap"><table><tr><th>Score</th><th>Risk tolerance</th></tr><tr><td><b>Below 44</b></td><td>Low Risk Taker</td></tr><tr><td><b>44–67</b></td><td>Moderate Risk Taker</td></tr><tr><td><b>68–92</b></td><td>High Risk Taker</td></tr><tr><td><b>Above 92</b></td><td>Very High Risk Taker</td></tr></table></div><p style="font-size:13px;color:var(--muted);margin:0">Options score 7 to 1 from the first to the last option, except Q5, Q6, Q7, Q8 and Q14, which score 1 to 7.</p></div><div id="ra-cmt"></div></div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section class="view" id="v-practice" hidden>
+  <div class="vhead">
+    <div class="eyebrow">06 · Conceptual Assessment</div>
+    <h2>Test your understanding</h2>
+    <p>The chapter’s 15 MCQs and answer key (MCQ 8 as revised by the reviewer), AI-generated extras, and its 8 thought-provoking questions. Write an answer and the tutor will give feedback; several can be worked in the labs first.</p>
+  </div>
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><b id="mcq-score" class="num" style="font-size:22px">0 / 15</b> <span style="color:var(--muted);font-size:14px">correct on first try</span></div>
+    <div class="score-strip" id="strip"></div>
+    <div style="display:flex;gap:8px"><button class="btn sm" id="mcq-new">AI: new question</button><button class="btn sm ghost" id="mcq-reset">Reset answers</button></div>
+  </div>
+  <div id="ai-quiz"></div>
+  <div class="grid2" id="mcqs"></div>
+  <div class="vhead" style="margin-top:10px"><h2 style="font-size:26px">Thought-provoking questions</h2><p>Financial success versus financial design, resilience versus efficiency, and what KYCR is really testing.</p></div>
+  <div class="grid2" id="tpq"></div>
+  <div class="card" style="display:grid;gap:8px"><span class="tag" style="justify-self:start">Open in the labs</span><h3 style="font-size:19px">Cases, set up for you</h3>
+    <ul style="margin:0;padding-left:18px;font-size:14px;display:grid;gap:3px"><li><b>TP6:</b> ₹5 crore of real estate, no emergency fund, high debt: grade the client and classify the balance sheet.</li><li><b>TP7:</b> a high earner planning on income growth: compare the conservative and optimistic surplus.</li><li><b>TP3:</b> same finances, different behaviour: run the Risk Analyzer and look at the consistency checks.</li></ul>
+    <div class="sec-actions"><button class="btn sm" data-go="ratios" data-load="tp6">TP6 report card</button><button class="btn sm" data-go="income" data-load="bs">TP6 balance sheet</button><button class="btn sm" data-go="income" data-load="tp7">TP7 surplus</button><button class="btn sm" data-go="risk">TP3 Risk Analyzer</button><button class="btn sm primary" data-ask="Coach me through thought-provoking question 8 of Chapter 4: a client invests 90% of assets in illiquid instruments aligned with long-term growth goals. Ask for my answer to (a) the imbalance, (b) the principle violated and (c) the restructuring first, then check it against the liquidity objective (4.3.1.4), the Liquidity Ratio and the Time Priority Matrix.">Work TP8 with the tutor</button></div>
+  </div>
+</section>
+
+<!-- TUTOR -->
+<section class="view" id="v-tutor" hidden>
+  <div class="vhead">
+    <div class="eyebrow">AI · Chapter-grounded tutor</div>
+    <h2>Ask anything about Chapter 4</h2>
+    <p>The tutor answers from this chapter's content, works any calculation step by step, and says when a question goes beyond the chapter. When AI is unavailable, it searches the chapter text instead.</p>
+  </div>
+  <div class="tutor">
+    <div class="chat">
+      <div class="chat-head"><b>KYCR Tutor</b><div style="display:flex;gap:8px"><button class="btn sm ghost" id="stop" hidden>Stop</button><button class="btn sm ghost" id="clear">New chat</button></div></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="composer" id="composer">
+        <textarea id="q" placeholder="Ask about a ratio, the matrices, risk profiling, or describe a client’s numbers…" aria-label="Your question"></textarea>
+        <button class="btn primary" type="submit" id="send">Ask</button>
+      </form>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h4>Teaching style</h4>
+        <div class="mode" id="modes">
+          <label><input type="radio" name="mode" value="explain" checked> <span><b>Explain</b><br><small style="color:var(--muted)">Clear answers with worked numbers</small></span></label>
+          <label><input type="radio" name="mode" value="socratic"> <span><b>Socratic</b><br><small style="color:var(--muted)">Guides you with questions</small></span></label>
+          <label><input type="radio" name="mode" value="simple"> <span><b>Beginner</b><br><small style="color:var(--muted)">Plain language, everyday examples</small></span></label>
+          <label><input type="radio" name="mode" value="exam"> <span><b>Exam prep</b><br><small style="color:var(--muted)">Crisp, point-wise answers</small></span></label>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Try asking</h4>
+        <div class="chips" id="suggest"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div></main>
+
+<footer class="foot"><div class="wrap">
+  <span>Wealth Management &amp; Financial Planning Analytics · Chapter 4 Learning Companion</span>
+  <span>For learning only, not personalised financial advice. Progress is saved in this browser.</span>
+</div></footer>
+<div class="toast" id="toast" hidden></div>
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>isFinite(n)?(n<0?"−":"")+"₹"+Math.round(Math.abs(n)).toLocaleString("en-IN"):"–";
+const cr=n=>!isFinite(n)?"–":(n<0?"−":"")+(Math.abs(n)>=1e7?"₹"+(Math.abs(n)/1e7).toFixed(2)+" cr":Math.abs(n)>=1e5?"₹"+(Math.abs(n)/1e5).toFixed(2)+" lakh":inr(Math.abs(n)));
+const parse=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isFinite(n)?n:0};
+const fmt=n=>n?Math.round(n).toLocaleString("en-IN"):"";
+const pc=(n,d=1)=>isFinite(n)?(n*100).toFixed(d)+"%":"–";
+const store={get(k,d){try{const v=localStorage.getItem("wm4:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("wm4:"+k,JSON.stringify(v))}catch(e){}}};
+const imp=t=>`<div class="callout"><b>Key point:</b> ${t}</div>`;
+const tbl=(head,rows)=>`<div class="tbl-wrap"><table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join("")}</tr>`).join("")}</table></div>`;
+const ill=(t,b)=>`<div class="illus"><b class="t">${t}</b>${b}</div>`;
+/* ================= REVIEW COMMENTS (reviewer corrections and clarifications) ================= */
+const ED=(a,b)=>`<li><s>${a}</s> → <b>${b}</b></li>`;
+const EL=(...x)=>`<ul class="edl">${x.join("")}</ul>`;
+const CMTS=[
+ {id:"kycr",sec:"s-intro",t:"Reviewer edit · introduction",b:EL(ED("Understanding your client require­ments (KYCR)","Know Your Client Requirements (KYCR)"),ED("a set of six diagnostic ratios","a set of five diagnostic ratios"))+"<b>Clarification:</b> the Report Card in 4.2.3 has five ratios (Commitment, Liquidity, Debt-to-Income, Insurance Adequacy and Net Worth), so “five” matches the rest of the chapter."},
+ {id:"pi",sec:"s-pi",t:"Reviewer edits · 4.1 personal information",b:EL(ED("material for wealth management process.","material to the wealth management process."),ED("the suggestive 4 sub-categories","the following four subcategories"))},
+ {id:"id",sec:"s-id",t:"Reviewer edit · 4.1.1 client identification",b:EL(ED("Aadhaar, PAN, Passport, Driving Licence, and other Utility Bills, etc.","Aadhaar, PAN, passport, driving licence and other permitted identity/address documents."))},
+ {id:"exp",sec:"s-exp",t:"Reviewer edit · 4.1.3 investment experience",b:EL(ED("Assessing a client’s previous investment experience and knowledge is crucial. Novice investors may require more education and conservative investment options, while experienced investors may seek more complex strategies.","Understanding a client’s previous investment experience, level of financial knowledge, and familiarity with different investment instruments is essential… However, investment experience alone should not determine the level of risk an individual can undertake; recommendations must also reflect the client’s risk tolerance, financial capacity, and investment objectives."))},
+ {id:"fa",sec:"s-fa",t:"Reviewer edit · 4.2 financial assessment",b:EL(ED("Financial Assessment process includes understanding the client’s financial situation like analyzing their income, expenses, assets, and liabilities.","Financial assessment involves understanding the client’s financial situation, including an analysis of income, expenses, assets and liabilities."))},
+ {id:"ie",sec:"s-ie",t:"Reviewer edits · 4.2.1 and Practice Illustration 4.1",b:EL(ED("A careful analysis of the Income and Expenses heads should be done to classify them as fixed or variable according to the nature and occurrence.","A careful analysis of income and expenses should be undertaken, classifying each item as fixed or variable according to its nature and frequency."),ED("Mr. Raj has a Fixed Income of ₹1,50,000 and a Variable Income in the range of ₹10,000 – ₹30,000 per month. Whereas, his Fixed Expenses are…","Mr Raj has fixed income of ₹1,50,000 and variable income ranging from ₹10,000 to ₹30,000 per month. His fixed expenses are ₹80,000, while variable expenses range from ₹15,000 to ₹25,000 per month."),ED("A careful Analysis of Income and Expense would facilitate the wealth manager in estimation of Surplus, i.e. the difference of Conservative Income and Aggressive Expenses.","The surplus is the difference between conservative income and the aggressive expense estimate."))+"The figures check out: CI ₹1,60,000, AE ₹1,05,000, surplus ₹55,000 a month. Try other ranges in the Income Lab."},
+ {id:"cr",sec:"s-cr",t:"Reviewer edit · Practice Illustration 4.2",b:EL(ED("The commitment ration of 60.83%","The commitment ratio of 60.83%"))+"<b>Clarification:</b> under the reviewed bands (≤60% Healthy, &gt;60%–70% Monitor), 60.83% sits just inside “Monitor Closely”; trimming about ₹1,000 a month of commitments brings Neha to 60%."},
+ {id:"dti",sec:"s-dti",t:"Reviewer edits · Practice Illustration 4.4 (Ravi)",b:EL(ED("taking only around ₹8,70,000","taking only at ₹8,70,000"),ED("higher than the prudent value of 0.87","higher than the prudent loan-to-annual-income multiple of 0.87"))+"<b>Clarification:</b> every value in the ready reckoner reproduces if the annual EMI is 10% of annual gross income: multiple = 0.10 × (annuity factor at the monthly rate) ÷ 12. At 8% for 15 years, 0.10 × 104.64 ÷ 12 = 0.87. The DTI tab uses this to rebuild the table for any rate and tenure."},
+ {id:"ins",sec:"s-ins",t:"Reviewer edit · Practice Illustration 4.5 (Rahul)",b:EL(ED("against the recommended 10–20x","against the recommended 10–20x, which is just a screening heuristic; a needs-based calculation should estimate income replacement plus liabilities and goals, less available assets and existing cover."))+"<b>Clarification:</b> ₹20,00,000 ÷ ₹15,00,000 = 1.33x (printed as 1.3x). The Insurance tab adds the needs-based calculation the reviewer asks for."},
+ {id:"nw",sec:"s-nw",t:"Reviewer edit · Practice Illustration 4.6 (Arjun)",b:EL(ED("this ratio should steadily rise toward 70–80% or higher as he approaches retirement.","this rising ratio may indicate declining leverage and should be interpreted in the context of the client’s age, asset composition, liabilities and goals."))},
+ {id:"crc",sec:"s-crc",t:"Reviewer edits · consolidated report card",b:EL(ED("60–70% Monitor","&gt;60%–70% Monitor"),ED("70–90% Rebalance","&gt;70%–90% Rebalance"),ED("a shortfall in Savings or Net Worth only slows down long-term goals.","A shortfall in liquidity or insurance protection may expose the household to immediate risk, while weak net worth may indicate higher leverage or lower long-term resilience."))+"The “&gt;” makes the bands non-overlapping: exactly 60% is Healthy, 60.01% is Monitor."},
+ {id:"kav",sec:"s-kav",t:"Reviewer edits · case study (Kavya Reddy)",b:EL(ED("Monthly Commitments (rent, EMIs, insurance premiums, household)","Monthly Commitments (rent, EMIs, insurance premiums, household)**"),"<li><b>Insert footnote:</b> **Monthly Savings &amp; Investments are included in Monthly Commitments</li>",ED("3–6 months of essential expenses in liquid form","3–6 months of total commitments in liquid form"),ED("works out to about 0.85x of the annual income.","works out to about 0.52x of the annual income."))+"<b>Clarifications:</b> 0.52x is the ready-reckoner value at 9% for 7 years, and it is the figure the printed “Maximum Safe Total Loan = 0.52 × 16,80,000 = ₹8,73,600” and the report-card table already use; 0.85x was the inconsistency. Exact values: Commitment 67.86% (printed 67.9%), Liquidity 3.16 months (printed 3), Net Worth 87.37% (87.40% in the table)."},
+ {id:"priv",sec:"s-priv",t:"Reviewer edit · 4.2.5 privacy and confidentiality",b:EL(ED("they should adhere to all relevant legal and regulatory requirements regarding data privacy and confidentiality, ensuring that client information should not be disclosed without appropriate consent, except where…","they should ensure that client information is not disclosed without appropriate consent, except where disclosure is required or permitted by applicable law or regulation."))},
+ {id:"reg",sec:"s-reg",t:"Reviewer edit · 4.2.6 regulatory compliance",b:EL(ED("reporting large transactions, unusual patterns, or any suspicious activities to the appropriate authorities.","reporting and record-keeping duties depend on the entity’s regulatory status and applicable AML/PMLA rules; suspicious transaction reporting must follow the prescribed process."))},
+ {id:"gp",sec:"s-gp",t:"Reviewer edits · 4.3 goal planning and 4.3.1",b:EL(ED("It is utmost important to do goal planning","It is of utmost importance to undertake goal planning"),ED("Each client is different from other in terms of their objectives and purpose of investment.","Each client differs from others in terms of investment objectives and the purpose of investing."),ED("Objectives can be finetuned at any level, however, for easy of understanding they can be classified broadly in 5 categories.","Objectives can be refined at different levels; however, for ease of understanding, they can be broadly classified into five categories."))},
+ {id:"ri",sec:"s-ri",t:"Reviewer edit · 4.3.1.2 regular income",b:EL(ED("Preference Stocks","Preference Shares"))},
+ {id:"safe",sec:"s-safe",t:"Reviewer edit · 4.3.1.3 safety",b:EL(ED("Corporate Bonds (backed by guarantee or collateral)","Corporate Bonds (backed by guarantee or collateral and high credit rating)"))},
+ {id:"liq",sec:"s-liq",t:"Reviewer edits · 4.3.1.4 liquidity",b:EL(ED("Client’s liquidity needs can be viewed from various corners.","A client’s liquidity needs can be assessed from several perspectives."),ED("a wealth manager should facilitate by discuss the following aspects.","a wealth manager should facilitate the discussion of the following aspects"),ED("short-term goals anticipated in next twelve months","short-term goals anticipated over the next twelve months"),ED("or taking a vacation.","or taking a vacation (depending on the client’s timeline)."))},
+ {id:"tax",sec:"s-tax",t:"Reviewer edits · 4.3.1.5 tax planning",b:EL(ED("by employing various strategies such as maximizing tax-deferred contributions to retirement accounts, implementing…","by implementing…"),ED("Estate Tax Planning","Estate and Succession Planning"))+"<b>Clarification:</b> the reviewer marks “employing various strategies such as maximizing tax-deferred” for deletion (the highlight runs into the page footer), so the US-style “tax-deferred retirement accounts” example is dropped. India has no estate tax at present, which is why the heading becomes estate and succession planning."},
+ {id:"om",sec:"s-om",t:"Reviewer edit · objective matrix",b:EL(ED("Each quadrant of the matrix","Each combination of primary and secondary objectives"))+"<b>Clarification:</b> a 5 × 5 grid has 25 cells, not quadrants. The printed matrix also shows “G<sub>IR</sub>” in the Regular Income row; it should read G with subscript RI."},
+ {id:"con",sec:"s-con",t:"Reviewer edit · 4.3.2 constraints",b:EL(ED("Clients might have specific return expectations, and they may want to avoid investments that either underperform or exceed a certain risk-adjusted return threshold.","Clients may specify a minimum required return or a maximum acceptable level of risk for a given expected return."))},
+ {id:"tpm",sec:"s-tpm",t:"Reviewer comment · 4.3.3 time priority matrix",b:"The reviewer asks for the nine STH to LTL descriptions to be <b>replaced with the text in an attached Word file</b>. That file is not part of the PDF, so the descriptions are shown as printed.<br><b>Clarification:</b> the matrix numbers the planning order by priority first (STH 1, MTH 2, LTH 3, STM 4 … LTL 9), but the printed list numbers it by horizon first (1 STH, 2 STM, 3 STL, 4 MTH …). The replacement text should use one order; the Goal Planner here follows the matrix."},
+ {id:"fe",sec:"s-fe",t:"Reviewer edits · 4.4 feasibility assessment",b:EL(ED("imperative for a sound financial planning and wealth management process.","imperative for sound financial planning and wealth management."),ED("In the wake of preferences, limitations and constraints arising on the front of resources or time, a wealth manager should propose the feasible alternatives…","When a client’s preferences, resource constraints or time limitations make a goal unfeasible, the wealth manager should propose realistic alternatives, including adjustments to the goal amount or time horizon."),ED("Consensus is required in understanding how the client prefers to communicate and receive information for maintaining a strong client-advisor relationship.","The wealth manager and client should agree on how information will be shared and how frequently communication will take place."))},
+ {id:"rq",sec:"s-rq",t:"Reviewer edits · sample risk assessment questionnaire",b:EL(ED("a closer look at the client risk tolerance","a closer look at the client’s risk tolerance"),ED("qualitative financial planning and execution.","more informed financial planning and implementation process"),ED("this is an inclusive step","this is an integral step"),ED("Answer the most appropriate option by a TICK mark.","Select the most appropriate option by placing a tick (✓) in the corresponding box."),ED("20 Questions with 7 options (ranging from extreme risk-averse to extreme risk-taker)","20 questions, each with seven options ranging from extremely risk-averse to extremely risk-seeking."),ED("where, 1 being extreme risk-averse and 7 being extreme risk-taker","where 1 represents an extremely risk-averse response and 7 represents an extremely risk-seeking response (in any order)."))},
+ {id:"band",sec:"s-rq",t:"Clarification · risk tolerance bands",b:"The chapter prints the matrix as Below 44 Low, <b>44–67</b> Moderate, 68–92 High, Above 92 Very High. The separate Risk Analyzer sheet (the QR download on page 101) prints 44–68 and 68–92, so a score of 68 falls in two bands there. The Risk Analyzer here uses the chapter’s non-overlapping bands; a score of exactly 92 is High."},
+ {id:"q5",sec:"s-rq",t:"Clarification · scoring key for Q5",b:"Q5 reads “I would describe my past financial decisions as <i>aggressive</i>”, so agreeing is a risk-seeking answer, yet the printed key scores Strongly Agree as 1 (as it does for Q6, Q7, Q8 and Q14, where agreeing <i>is</i> risk-averse). The reviewer’s “(in any order)” confirms that options may be reverse-keyed, but Q5’s direction looks inverted. The Risk Analyzer scores Q5 as printed and offers a switch to score it the other way, showing both totals."},
+ {id:"q17",sec:"s-rq",t:"Clarification · Q17 and Q18 wording",b:"Q17 says ₹100,000 invested in 2009 “would have been worth <s>$136,000</s>”; it should be <b>₹1,36,000</b>. Q18 reads “For example, if the average annual return … was 3.32%. The average…”; dropping “if” makes it a sentence. Both are corrected in the Risk Analyzer."},
+ {id:"recap",sec:"s-recap",t:"Reviewer comment · let’s recapitulate",b:"The reviewer asks for this section to be <b>replaced with the content of an attached file</b>, which is not part of the PDF. The printed recap is shown below.<br><b>Clarification:</b> the third bullet lists “risk tolerance, privacy/confidentiality needs, and regulatory (AML) compliance” under Personal Information; in the chapter, privacy (4.2.5) and compliance (4.2.6) sit under Financial Assessment, which the replacement should reflect."},
+ {id:"mcq",sec:"s-assess",t:"Reviewer edit · MCQ 8",b:EL(ED("b. Support short-term survival of the financial system","b. Increase exposure to long-term illiquid assets"))+"The answer remains (c), avoid premature liquidation of long-term assets."}
+];
+const C=id=>{const c=CMTS.find(x=>x.id===id);return`<aside class="cmt"><span class="h">✎ Review comment · ${c.t}</span>${c.b}</aside>`};
+
+/* ================= CHAPTER CONTENT ================= */
+const DIMS=[
+ {id:"d1",num:"4.1",title:"Personal information",items:["Client identification","Family structure","Investment experience, regular review"]},
+ {id:"d2",num:"4.2",title:"Financial assessment",items:["Income, expenses, assets, liabilities","The Financial Report Card","Risk, privacy and compliance"]},
+ {id:"d3",num:"4.3",title:"Goal planning",items:["Five investment objectives","Objective Matrix and constraints","Time Priority Matrix"]},
+ {id:"d4",num:"4.4",title:"Feasibility assessment",items:["Goal re-alignment","Communication preferences","Risk Assessment Questionnaire"]}
+];
+const RC_TBL=tbl(["Ratio","Formula","Prudent range","What it tells you"],[["Commitment Ratio","Total Commitments ÷ Net Monthly Income × 100","≤60% Healthy; &gt;60%–70% Monitor; &gt;70%–90% Rebalance; &gt;90% At Risk","Spending and EMI discipline"],["Liquidity Ratio","Liquid Assets ÷ Total Commitments","3–6 months (stable income); 9–12 months (variable income/dependants)","Emergency preparedness"],["Debt-to-Income Ratio","Total Loan Amount ÷ Annual Gross Income","Varies by rate and tenure; typically 0.7–1x of annual income for a home loan","Borrowing capacity and repayment safety"],["Insurance Adequacy Ratio","Life Insurance Cover ÷ Annual Income","10–20x annual income (screening heuristic)","Family’s income and liability protection"],["Net Worth Ratio","Net Worth ÷ Total Assets","Rising trend; interpret with age and goals","Long-term solvency and leverage"]]);
+const S=[
+{id:"s-intro",dim:null,num:"4.0",title:"Introduction: beyond KYC",html:`
+<p>Top-notch wealth managers prioritise delivering services of the utmost quality. To achieve this, it is crucial to thoroughly comprehend the client’s expectations. This step is extremely important and must be approached with a scientific and logical mindset.</p>
+<p>Understanding the needs of your clients is a crucial process in wealth management and financial services: the thorough research and analysis that financial professionals conduct to gain a deeper understanding of their clients. <b>Know Your Client Requirements (KYCR)</b> goes beyond the regulatory KYC process by seeking a broader understanding of the client’s financial circumstances, objectives, risk profile and preferences.</p>
+<p>The primary objective of KYCR is to comprehensively assess a client’s financial position, investment objectives, risk appetite and other relevant factors to provide suitable financial advice and services. To complete the KYCR process a wealth manager should use a structured <b>Client Information Form (CIF)</b>, giving a detailed, classified view of the client under four broad categories: <b>Personal Information, Financial Assessment, Goal Planning and Feasibility Assessment</b> (Figure 4.1).</p>
+<p>Within Financial Assessment, the chapter introduces the <b>Financial Report Card</b>, a set of five diagnostic ratios that convert income, expense, asset and liability data into an at-a-glance picture of financial health, much like a report card grades a student across subjects.</p>
+${C("kycr")}`},
+{id:"s-d1",dim:"d1",head:true,num:"4.1",title:"Personal information",html:`<p>Who the client is, whom they support, and what they already know.</p>`},
+{id:"s-pi",dim:"d1",num:"4.1",title:"Personal information in the CIF",html:`
+<p>Personal Information covers client identification, family structure, responsibilities, dependants, risk tolerance, preferences and other information that is material to the wealth management process. The CIF should further sub-classify personal information into the following four subcategories: <b>client identification, family structure, investment experience and regular review</b>.</p>${C("pi")}`},
+{id:"s-id",dim:"d1",num:"4.1.1",title:"Client identification",html:`
+<p>This involves verifying the client’s identity through official documents such as Aadhaar, PAN, passport, driving licence and other permitted identity/address documents. KYC regulations are required to ensure transaction authenticity and prevent money laundering and fraud.</p>${C("id")}`},
+{id:"s-fam",dim:"d1",num:"4.1.2",title:"Family structure",html:`
+<p>It is important to understand the number of family members, their ages, health conditions and degree of dependence before any wealth management solution is structured for a client.</p>`},
+{id:"s-exp",dim:"d1",num:"4.1.3",title:"Investment experience",html:`
+<p>Understanding a client’s previous investment experience, level of financial knowledge, and familiarity with different investment instruments is essential for developing a suitable investment strategy. Less experienced investors may require greater guidance, financial education, and relatively simple investment options, whereas experienced investors may be better equipped to understand and evaluate complex financial products and strategies. However, <b>investment experience alone should not determine the level of risk</b> an individual can undertake; recommendations must also reflect the client’s risk tolerance, financial capacity, and investment objectives.</p>${C("exp")}`},
+{id:"s-rev",dim:"d1",num:"4.1.4",title:"Regular review",html:`
+<p>KYCR is not a one-time process; it requires ongoing monitoring of the client’s financial situation and objectives. Wealth managers should periodically review and update the client’s profile as circumstances change.</p>`},
+{id:"s-d2",dim:"d2",head:true,num:"4.2",title:"Financial assessment",html:`<p>From raw numbers to a diagnosis.</p>`},
+{id:"s-fa",dim:"d2",num:"4.2",title:"What financial assessment covers",html:`
+<p>Financial assessment involves understanding the client’s financial situation, including an analysis of income, expenses, assets and liabilities. This information helps in designing a financial plan tailored to the client’s specific needs. It has five parts: <b>income and expenses analysis, assets and liabilities analysis, risk assessment, privacy and confidentiality, and regulatory compliance</b>, with the Financial Report Card built on the first two.</p>${C("fa")}`},
+{id:"s-ie",dim:"d2",num:"4.2.1",title:"Income and expenses analysis",html:`
+<p>A careful analysis of income and expenses should be undertaken, classifying each item as fixed or variable according to its nature and frequency.</p>
+<div class="callout"><b>Important:</b> “It is always wise for a wealth manager to do a conservative assessment of income and an aggressive assessment of expenses.”</div>
+<div class="formula">Conservative Income: CI = FI + LV of VI<br>Aggressive Expenses: AE = FE + HV of VE</div>
+<p>FI = fixed income, VI = variable income, LV = lower value; FE = fixed expenses, VE = variable expenses, HV = higher value.</p>
+<h4>Practice Illustration 4.1 · Mr Raj</h4>
+<p>Mr Raj has fixed income of ₹1,50,000 and variable income ranging from ₹10,000 to ₹30,000 per month. His fixed expenses are ₹80,000, while variable expenses range from ₹15,000 to ₹25,000 per month. Ascertain the conservative income and aggressive expenses.</p>
+<div class="formula">CI = 1,50,000 + 10,000 = ₹1,60,000 per month<br>AE = 80,000 + 25,000 = ₹1,05,000 per month<br>Surplus = CI − AE = 1,60,000 − 1,05,000 = <b>₹55,000 per month</b></div>
+<p>The surplus is the difference between conservative income and the aggressive expense estimate. Mr Raj’s ₹55,000 a month can now be used to achieve other goals in the financial plan.</p>
+<p class="tool-link"><button class="btn sm" data-go="income" data-load="raj">Open Mr Raj in the Income Lab →</button></p>${C("ie")}`},
+{id:"s-al",dim:"d2",num:"4.2.2",title:"Assets and liabilities analysis",html:`
+<p><b>Assets</b> are anything one owns (tangible or intangible) or any claims on others: land, constructed properties, vehicles, equipment, gold, silver, jewellery, shares, bonds, bank deposits, cash, intellectual property (patents, trademarks, copyrights, designs) and claims receivable. <b>Liabilities</b> are amounts one owes to others, with or without interest, long-term or short-term: home loan, car loan, personal loan, credit-card outstanding, or any other commitment that creates an obligation to pay.</p>
+<p>Assets can further be classified as <b>financial or real</b> at the time of creation. If creating the asset creates a parallel liability somewhere, it is financial; if no such liability is created anywhere, it is real.</p>
+<p><b>Example.</b> When a company issues shares, they are an asset for the buyer and a parallel liability (Share Capital) in the company’s books, so a share is a financial asset. When the same money buys physical gold, no parallel liability is created anywhere, so gold is a real asset.</p>
+<p>The asset and liability analysis is crucial for a wealth manager, not only for financial planning but also for evaluating the feasibility of goals.</p>
+<p class="tool-link"><button class="btn sm" data-go="income" data-load="bs">Classify a balance sheet in the Income Lab →</button></p>`},
+{id:"s-rc",dim:"d2",num:"4.2.3",title:"The Financial Report Card: Commitment and Liquidity",html:`
+<p>Once income, expenses, assets and liabilities have been analysed, the wealth manager needs to translate the raw numbers into a quick, comparable diagnosis. Just as a school report card grades a student across subjects, the Financial Report Card grades a client across five dimensions: <b>spending commitments (indirectly savings), liquidity, borrowing capacity, protection and long-term solvency</b>.</p>
+<h4>4.2.3.1 Commitment Ratio (Expense-to-Income Ratio)</h4>
+<p>The proportion of income already committed to essential and semi-flexible outflows such as rent, EMIs, insurance premiums and household expenses. A high ratio leaves little room for savings, emergencies or lifestyle choices.</p>
+<div class="formula">Commitment Ratio = Total Commitments ÷ Net Monthly Income × 100</div>
+<h4>4.2.3.2 Liquidity Ratio (Emergency Fund Ratio)</h4>
+<p>Also called the Cash Net or Emergency Fund Ratio: how many months of outflows (commitments) can be covered from readily accessible funds, without borrowing or liquidating long-term investments, after a job loss or medical emergency.</p>
+<div class="formula">Liquidity Ratio = Liquid Assets (cash + FDs + liquid funds) ÷ Total Commitments (months)</div>
+<h4>Practice Illustration 4.2 · Neha</h4>
+<p>Neha’s total monthly commitments (rent, EMIs, groceries, insurance and SIPs) add up to ₹73,000 against a net monthly income of ₹1,20,000. Commitment Ratio = 73,000 ÷ 1,20,000 × 100 = <b>60.83%</b>, in the “Monitor Closely” zone. By trimming some semi-flexible spends she can return to the Healthy zone (Chapter 6).</p>
+<h4>Practice Illustration 4.3 · Aakash</h4>
+<p>Aakash, a freelance graphic designer, has irregular monthly income but committed outflows of ₹70,000 a month. He holds ₹6,30,000 in liquid instruments. Liquidity Ratio = 6,30,000 ÷ 70,000 = <b>9 months</b>. Because his income is variable, a nine-month cushion, rather than the standard 3–6 months for a salaried person, is appropriate and reflects prudent planning for income uncertainty.</p>
+<p class="tool-link"><button class="btn sm" data-go="ratios" data-load="neha">Neha in the Ratios Lab</button> <button class="btn sm" data-go="ratios" data-load="aakash">Aakash in the Ratios Lab</button></p>${C("cr")}`},
+{id:"s-dti",dim:"d2",num:"4.2.3.3",title:"Debt-to-Income Ratio and the ready reckoner",html:`
+<p>The DTI Ratio compares total debt to gross income and tells a borrower how much loan they can safely carry, independent of what a bank is willing to lend.</p>
+<div class="formula">Debt-to-Income (DTI) Ratio = Total Loan Amount ÷ Annual Gross Income</div>
+<p><b>A ready reckoner.</b> The table gives the maximum safe DTI (loan as a multiple of annual gross income) for each rate and tenure, assuming a prudent, sustainable share of income goes to EMIs. Longer tenure lowers the yearly EMI burden, so a larger loan is supportable; a higher rate makes the same loan costlier, so the safe multiple falls.</p>
+${tbl(["Rate \\ tenure","5","8","10","12","15","20"],[["6%","0.43","0.63","0.75","0.85","0.99","1.16"],["8%","0.41","0.59","0.69","0.77","0.87","1.00"],["9%","0.40","0.57","0.66","0.73","0.82","0.93"],["10%","0.39","0.55","0.63","0.70","0.78","0.86"],["12%","0.37","0.51","0.58","0.63","0.69","0.76"],["14%","0.36","0.48","0.54","0.58","0.63","0.67"],["16%","0.34","0.45","0.50","0.53","0.57","0.60"]])}
+<p style="font-size:13px;color:var(--muted)">Extract of the printed table (6%–16%, 5–20 years). The full 11 × 16 heatmap is in the Ratios Lab.</p>
+<h4>Practice Illustration 4.4 · Ravi</h4>
+<p>Ravi earns ₹10,00,000 a year and wants to buy a home worth about ₹30,00,000, partly through a pre-approved home loan of ₹15,00,000 at 8% p.a. for 15 years. DTI = 15,00,000 ÷ 10,00,000 = <b>1.50</b>, higher than the prudent loan-to-annual-income multiple of 0.87 (8%, 15 years). Maximum safe loan = 0.87 × 10,00,000 = <b>₹8,70,000</b>. Even though the bank may approve ₹15,00,000, taking only ₹8,70,000 keeps his EMI burden sustainable through income shocks or rate increases.</p>
+<p class="tool-link"><button class="btn sm" data-go="ratios" data-load="ravi">Ravi and the heatmap in the Ratios Lab →</button></p>${C("dti")}`},
+{id:"s-ins",dim:"d2",num:"4.2.3.4",title:"Insurance Adequacy Ratio (Life Cover Ratio)",html:`
+<p>Checks whether a breadwinner’s life cover is sufficient to replace lost income and settle outstanding liabilities for the family after an untimely death.</p>
+<div class="formula">Insurance Adequacy Ratio = Life Insurance Cover ÷ Annual Income</div>
+<h4>Practice Illustration 4.5 · Rahul</h4>
+<p>Rahul earns ₹15,00,000 a year and has employer-provided life cover of ₹20,00,000, with a home loan of ₹50,00,000 and a car loan of ₹5,00,000. Ratio = 20,00,000 ÷ 15,00,000 = <b>1.33x</b>, grossly inadequate against the recommended 10–20x, which is just a screening heuristic; a needs-based calculation should estimate income replacement plus liabilities and goals, less available assets and existing cover (Chapter 6). His family would be left without funds to clear liabilities or replace his income, underscoring the need for an independent term cover.</p>
+<p class="tool-link"><button class="btn sm" data-go="ratios" data-load="rahul">Rahul’s needs-based cover in the Ratios Lab →</button></p>${C("ins")}`},
+{id:"s-nw",dim:"d2",num:"4.2.3.5",title:"Net Worth Ratio (Solvency Ratio)",html:`
+<p>What portion of total assets is genuinely owned outright after netting off all liabilities: a broad indicator of long-term solvency and financial independence.</p>
+<div class="formula">Net Worth Ratio = (Total Assets − Total Liabilities) ÷ Total Assets × 100</div>
+<h4>Practice Illustration 4.6 · Arjun</h4>
+<p>Arjun owns assets worth ₹80,00,000 (house, investments and cash) and has outstanding loans of ₹45,00,000. Net Worth Ratio = 35,00,000 ÷ 80,00,000 × 100 = <b>43.75%</b>. Only 43.75% of his assets are truly his own; the rest is financed through loans. As loans are repaid, this rising ratio may indicate declining leverage and should be interpreted in the context of the client’s age, asset composition, liabilities and goals.</p>
+<p class="tool-link"><button class="btn sm" data-go="ratios" data-load="arjun">Arjun in the Ratios Lab →</button></p>${C("nw")}`},
+{id:"s-crc",dim:"d2",num:"4.2.3",title:"The consolidated report card and how to use it",html:`
+<p>The table consolidates all five ratios into a ready-to-use report card. A wealth manager plugs in the client’s numbers, compares each result with the prudent range, and sees which “subjects” need attention.</p>
+${RC_TBL}
+<p><b>Using the report card</b> is a three-step process:</p>
+<ol><li><b>Calculate</b> each ratio from the client’s own income, expense, asset and liability data (4.2.1–4.2.2).</li><li><b>Compare</b> each result with the prudent range. Ratios outside the range are a low grade in that subject.</li><li><b>Prioritise</b> the weakest ratios first. A shortfall in liquidity or insurance protection may expose the household to immediate risk, while weak net worth may indicate higher leverage or lower long-term resilience.</li></ol>
+<p>Reviewed once a year, or after a major life event such as a job change, marriage or the birth of a child, the report card gives an honest, numbers-based view of financial health and a prioritised roadmap for improvement.</p>${C("crc")}`},
+{id:"s-kav",dim:"d2",num:"Case",title:"Case study: Ms Kavya Reddy’s report card",html:`
+<p>As a wealth manager, create a consolidated Financial Report Card, interpret it and advise Ms Kavya Reddy, who has shared the following in her Client Information Form.</p>
+${tbl(["Client data point","Value"],[["Name","Ms Kavya Reddy, 34, Marketing Manager"],["Net Monthly Income (salary)","₹1,40,000"],["Monthly Savings &amp; Investments (SIPs, RD, PF)","₹35,000"],["Monthly Commitments (rent, EMIs, insurance premiums, household)**","₹95,000"],["Monthly Essential Expenses (subset of above, excl. discretionary)","₹60,000"],["Liquid Assets (savings account + FDs + liquid fund)","₹3,00,000"],["Existing Loans (car + personal loan outstanding)*","₹12,00,000"],["Annual Gross Income","₹16,80,000"],["Life Insurance Cover (employer + personal term)","₹1,50,00,000"],["Total Assets (investments, cash, vehicle, PF)","₹95,00,000"],["Total Liabilities (same as existing loans)","₹12,00,000"]])}
+<p style="font-size:13px;color:var(--muted)">*Average rate 9.00%, outstanding tenure 7 years. **Monthly Savings &amp; Investments are included in Monthly Commitments.</p>
+<ol><li><b>Commitment Ratio</b> = 95,000 ÷ 1,40,000 = <b>67.9%</b>: Monitor Closely (&gt;60%–70%). Trimming about ₹11,000 of monthly commitments brings it under 60%.</li>
+<li><b>Liquidity Ratio</b> = 3,00,000 ÷ 95,000 = <b>3 months</b> (3.16): as a salaried employee the prudent range is 3–6 months of total commitments; 3 months is fine and a slight increase adds comfort. <b>Pass.</b></li>
+<li><b>DTI</b> = 12,00,000 ÷ 16,80,000 = <b>0.71x</b>. At 9.00% for 7 years the ready-reckoner ceiling works out to about <b>0.52x</b>. Maximum safe total loan = 0.52 × 16,80,000 = ₹8,73,600. Kavya has already exceeded her prudent borrowing capacity; she should accelerate repayment and avoid new debt. <b>Caution.</b></li>
+<li><b>Insurance Adequacy</b> = 1,50,00,000 ÷ 16,80,000 = <b>8.93x</b>, just short of the 10–20x band; with ₹12,00,000 of loans her dependants could face a shortfall. <b>Monitor (marginally below range).</b></li>
+<li><b>Net Worth Ratio</b> = (95,00,000 − 12,00,000) ÷ 95,00,000 = <b>87.4%</b>: controlled leverage relative to assets, though relative to income the debt can create pressure. <b>Pass (excellent).</b></li></ol>
+<p><b>Prioritised action plan.</b> (1) Insurance adequacy: a protection shortfall is a risk to the family; assess additional term cover on income replacement, liabilities, dependants and goals. (2) DTI: no headroom (0.71x against ~0.52x); clear the personal loan first. (3) Commitment ratio: find about ₹11,000 of trimmable semi-flexible spend. (4) Maintain the net worth ratio. A shortfall in a protective subject is addressed before a growth subject, because the former exposes the household to risk.</p>
+<p class="tool-link"><button class="btn sm" data-go="ratios" data-load="kavya">Build Kavya’s report card →</button></p>${C("kav")}`},
+{id:"s-risk",dim:"d2",num:"4.2.4",title:"Risk assessment",html:`
+<p>Wealth managers must evaluate the client’s risk tolerance, which depends on age, background, financial goals, investment horizon and personal preferences. The assessment helps in recommending appropriate investment strategies and products.</p>
+<p>It can be done through a <b>psychometric assessment</b>: the client picks the most appropriate options for situations that help the wealth manager gauge their risk-taking capacity. A comprehensive Risk Assessment Questionnaire with its classification methodology is at the end of the chapter, and the QR code on page 101 downloads the Risk Analyzer.</p>
+<p class="tool-link"><button class="btn sm primary" data-go="risk">Run the Risk Analyzer for a client →</button></p>`},
+{id:"s-priv",dim:"d2",num:"4.2.5",title:"Privacy and confidentiality",html:`
+<p>Wealth managers are entrusted with highly sensitive financial information and must uphold the highest standards of privacy and confidentiality; clients rely on them for secure handling of personal and financial data as well as for advice.</p>
+<p>They must adopt comprehensive security measures, including data encryption, protected communication channels and rigorous access controls. Additionally, they should ensure that client information is not disclosed without appropriate consent, except where disclosure is required or permitted by applicable law or regulation. Maintaining this trust is crucial to the relationship and to the success of wealth management practice.</p>${C("priv")}`},
+{id:"s-reg",dim:"d2",num:"4.2.6",title:"Regulatory compliance",html:`
+<p>Wealth managers must ensure full compliance with applicable financial regulations, including anti-money laundering (AML) laws: staying up to date, understanding the legal requirements, and implementing effective internal controls to monitor and report on client activities.</p>
+<p>Reporting and record-keeping duties depend on the entity’s regulatory status and applicable AML/PMLA rules; suspicious transaction reporting must follow the prescribed process. Thorough records and documentation, regular training and audits protect clients and the firm and help maintain the integrity of the financial system.</p>${C("reg")}`},
+{id:"s-d3",dim:"d3",head:true,num:"4.3",title:"Goal planning",html:`<p>What the client wants, what they will not accept, and in what order.</p>`},
+{id:"s-gp",dim:"d3",num:"4.3.1",title:"Goal planning and investment objectives",html:`
+<p>Every client is unique in needs, objectives, desires, preferences and priorities. It is of utmost importance to undertake goal planning customised to the client. Goal planning has three parts: <b>investment objectives, constraints and the Time Priority Matrix</b>.</p>
+<p>Clients have different goals, such as growth, regular income, wealth preservation, tax planning, retirement planning, higher education or children’s marriage. Each client differs from others in terms of investment objectives and the purpose of investing. Objectives can be refined at different levels; however, for ease of understanding, they can be broadly classified into five categories: <b>Growth, Regular Income, Safety, Liquidity and Tax Planning</b>.</p>${C("gp")}`},
+{id:"s-gr",dim:"d3",num:"4.3.1.1",title:"Growth",html:`
+<p>Assets generate economic value through <b>revenue earnings</b> (from using the asset), <b>capital earnings</b> (from selling it) or both; together they make total earnings. A growth objective seeks an increase in the value of capital over time, typically through capital appreciation.</p>
+<p>Investors with a growth objective should evaluate assets with growth characteristics (Table 4.1) such as equity, commodities, currency, tradable debt, mutual funds, real estate, art and collectibles. The pursuit of growth typically comes with higher risk than income or preservation objectives, so it must be accepted knowingly and aligned with the investor’s risk tolerance.</p>
+${tbl(["Asset class","Regular income (revenue earnings)","Growth (capital earnings)"],[["Equity","✓","✓"],["Debt (bonds/debentures)","✓","✓"],["Commodity","–","✓"],["Currency","–","✓"],["Fixed deposit","✓","–"],["Mutual funds","✓","✓"],["Real estate","✓","✓"],["Art objects &amp; collectibles","–","✓"]])}
+<p style="font-size:13px;color:var(--muted)">Table 4.1 Earning potential of asset classes.</p>`},
+{id:"s-ri",dim:"d3",num:"4.3.1.2",title:"Regular income",html:`
+<p>Generating regular income is a common objective, especially in retirement or to meet specific goals. Investors with this objective should evaluate assets that generate revenue earnings (Table 4.1), such as debt, fixed deposits, dividend-paying equity, mutual funds, real estate and preference shares.</p>${C("ri")}`},
+{id:"s-safe",dim:"d3",num:"4.3.1.3",title:"Safety",html:`
+<p>Safety matters most to investors who prioritise capital preservation. When the goal is to protect capital, the assets chosen should have minimal probability of capital erosion: government bonds (G-Secs), State Development Loans, RBI bonds, corporate bonds backed by guarantee or collateral and high credit rating, Treasury Bills, Certificates of Deposit, money market mutual funds, Post Office deposits and Provident Fund.</p>
+<p>Even “safe” investments carry some risk: inflation can erode the purchasing power of fixed income over time, so safety must be balanced against returns that outpace inflation.</p>${C("safe")}`},
+{id:"s-liq",dim:"d3",num:"4.3.1.4",title:"Liquidity",html:`
+<p>Wealth managers must consider a client’s liquidity needs (short-term expenses, goals and contingencies) to balance long-term growth with short-term liquidity. A client’s liquidity needs can be assessed from several perspectives; where the client is unclear, the wealth manager should facilitate the discussion of the following aspects:</p>
+<ol type="a"><li><b>Cash flow requirements:</b> regular expenses (living costs, taxes, debt service) and irregular ones (major purchases, education), to plan the short-term goals anticipated over the next twelve months.</li>
+<li><b>Short-term goals:</b> buying a house, a wedding, higher education or a vacation (depending on the client’s timeline), which need liquid assets.</li>
+<li><b>Emergency fund:</b> several months of essential living expenses in highly liquid instruments, the “Liquid Net” or “Cash Net” (Chapter 6).</li>
+<li><b>Risk tolerance:</b> lower-tolerance clients may hold more in cash or equivalents.</li>
+<li><b>Market conditions:</b> interest rates, inflation and volatility.</li>
+<li><b>Portfolio composition:</b> illiquid assets such as real estate or private equity may require a higher liquid allocation.</li>
+<li><b>Income streams:</b> employment, investment and other inflows.</li>
+<li><b>Tax implications:</b> selling assets may trigger capital gains tax.</li></ol>${C("liq")}`},
+{id:"s-tax",dim:"d3",num:"4.3.1.5",title:"Tax planning",html:`
+<p>Wealth managers take several tax planning needs into consideration:</p>
+<ol type="a"><li><b>Income tax minimisation</b> by implementing tax-efficient investment strategies and using tax-loss harvesting.</li>
+<li><b>Capital gains management</b> by timing the sale of assets and using techniques such as gifting appreciated assets.</li>
+<li><b>Estate and succession planning:</b> trusts, strategic gifting and estate-planning instruments, including life insurance, for an orderly transfer and preservation of wealth.</li></ol>
+<p>Addressing these needs improves tax efficiency and aligns strategy with wealth creation, preservation and transfer objectives.</p>${C("tax")}`},
+{id:"s-om",dim:"d3",num:"4.3.1",title:"The Objective Matrix (5 × 5)",html:`
+<p>The Objective Matrix prioritises the client’s objectives on a primary and a secondary axis, building a 5 × 5 grid of combinations (G, RI, S, L, TP). Each combination of primary and secondary objectives leads to a different portfolio, building a solution closest to the client’s preferences and priorities. In the notation, superscripts denote primary and subscripts secondary objectives: G<sub>S</sub> is growth first, safety second.</p>
+<p class="tool-link"><button class="btn sm" data-go="goals">Explore the Objective Matrix →</button></p>${C("om")}`},
+{id:"s-con",dim:"d3",num:"4.3.2",title:"Constraints",html:`
+<p>Constraints are the “don’ts”: limitations the client wants to avoid. They can be viewed from several perspectives:</p>
+<ul><li><b>Risk:</b> a low tolerance for risk rules out high-risk investments.</li>
+<li><b>Returns:</b> clients may specify a minimum required return or a maximum acceptable level of risk for a given expected return.</li>
+<li><b>Liquidity:</b> avoiding investments that lock up capital for long periods.</li>
+<li><b>Time horizon:</b> avoiding investments that do not fit retirement, home-purchase or other timelines.</li>
+<li><b>Asset preferences:</b> ethical or personal exclusions such as tobacco, gambling or fossil fuels.</li>
+<li><b>Tax considerations:</b> avoiding significant taxable events.</li></ul>
+<p>Respecting these boundaries builds trust and achieves goals without overstepping the client’s comfort zone.</p>${C("con")}`},
+{id:"s-tpm",dim:"d3",num:"4.3.3",title:"The Time Priority Matrix (3 × 3)",html:`
+<p>Goals have different horizons (short-term up to 1 year, medium-term 1–3 years, long-term more than 3 years) and priorities (high, moderate, low). The Time Priority Matrix supports goal alignment, the feasibility assessment of the plan, and the selection of products and strategies.</p>
+${tbl(["Priority \\ horizon","Short-term (≤1 yr)","Medium-term (1–3 yrs)","Long-term (&gt;3 yrs)"],[["High","STH · 1","MTH · 2","LTH · 3"],["Moderate","STM · 4","MTM · 5","LTM · 6"],["Low","STL · 7","MTL · 8","LTL · 9"]])}
+<p>The number is the planning order: high-priority goals are planned first, nearest horizon first. For example, <b>STH</b> (short-term, high priority) goals are planned for up to one year with utmost importance and given the highest importance in the plan; <b>LTL</b> goals (more than three years, low importance) are addressed after the high and moderate priorities.</p>
+<p class="tool-link"><button class="btn sm" data-go="goals" data-load="tpm">Sort a client’s goals in the Goal Planner →</button></p>${C("tpm")}`},
+{id:"s-d4",dim:"d4",head:true,num:"4.4",title:"Feasibility assessment",html:`<p>Can the goals be achieved with the resources and time available?</p>`},
+{id:"s-fe",dim:"d4",num:"4.4",title:"Goal re-alignment and communication preferences",html:`
+<p>A wealth manager should assess whether the client’s goals, horizons and priorities are feasible given the available resources. A feasibility assessment is imperative for sound financial planning and wealth management.</p>
+<p><b>4.4.1 Goal re-alignment.</b> When a client’s preferences, resource constraints or time limitations make a goal unfeasible, the wealth manager should propose realistic alternatives, including adjustments to the goal amount or time horizon.</p>
+<p><b>4.4.2 Communication preferences.</b> The wealth manager and client should agree on how information will be shared and how frequently communication will take place. Some clients prefer regular updates, others less frequent communication.</p>
+<p>By understanding the client thoroughly through KYCR, wealth managers give personalised advice and make investment decisions aligned with the client’s goals and risk tolerance while staying compliant, building trust and a long-term relationship.</p>${C("fe")}`},
+{id:"s-conc",dim:"d4",num:"4.5",title:"Conclusion",html:`
+<p>KYCR is the foundation on which every later wealth management decision rests. Gathering information across Personal Information, Financial Assessment, Goal Planning and Feasibility Assessment builds a reliable picture of who the client is, where they stand, what they want and what is realistically achievable.</p>
+<p>The Financial Report Card moves the assessment from data collection to diagnosis: five comparable ratios (Commitment, Liquidity, Debt-to-Income, Insurance Adequacy and Net Worth) show where the client is strong and where attention is needed before a single rupee is invested. Used with the Objective Matrix, the Time Priority Matrix and the Risk Assessment Questionnaire, the framework moves from data to diagnosis to a personalised, feasible plan, revisited at least annually or after any major life event.</p>`},
+{id:"s-rq",dim:"d4",num:"Annex",title:"Sample Risk Assessment Questionnaire and methodology",html:`
+<p>Risk assessment is critical to the wealth management process; a closer look at the client’s risk tolerance supports a more informed financial planning and implementation process. The questionnaire quantifies the client’s risk tolerance, but it is an integral step that forms only part of the wider assessment.</p>
+<ol><li>The questionnaire takes about 5–10 minutes.</li><li>All questions are multiple choice.</li><li>Select the most appropriate option by placing a tick (✓) in the corresponding box.</li><li>Questions may be circumstantial and should be answered to the best of the client’s understanding, within the limits of the information provided.</li></ol>
+<p><b>Methodology.</b> 20 questions, each with seven options ranging from extremely risk-averse to extremely risk-seeking. Each option scores 1 to 7, where 1 represents an extremely risk-averse response and 7 an extremely risk-seeking response (in any order). With all questions answered, the total ranges from <b>20</b> (most risk-averse) to <b>140</b> (most prepared to take high risk). Options are reverse-scored (1 for “Strongly Agree”) on Q5, Q6, Q7, Q8 and Q14.</p>
+${tbl(["Score","Risk tolerance"],[["Below 44","Low Risk Taker"],["44–67","Moderate Risk Taker"],["68–92","High Risk Taker"],["Above 92","Very High Risk Taker"]])}
+<p style="font-size:13px;color:var(--muted)">Illustrative Risk Tolerance Matrix. The QR code on page 101 (“Scan to Download”) links to the Risk Analyzer, which this companion turns into an interactive questionnaire with a downloadable client report.</p>
+<p class="tool-link"><button class="btn sm primary" data-go="risk">Start the Risk Analyzer →</button></p>${C("rq")}${C("band")}${C("q5")}${C("q17")}`},
+{id:"s-recap",dim:"d4",num:"Recap",title:"Let’s recapitulate",html:`
+<ul><li>KYCR goes beyond basic KYC (identity verification) to assess a client’s financial position, objectives, risk appetite and other factors needed for suitable advice.</li>
+<li>A structured Client Information Form captures data under Personal Information, Financial Assessment, Goal Planning and Feasibility Assessment.</li>
+<li>Personal Information covers identification (Aadhaar, PAN, passport and so on), family structure, dependants, investment experience and regular review.</li>
+<li>Financial Assessment feeds the Financial Report Card: five diagnostic ratios giving an at-a-glance picture of financial health.</li>
+<li>Protective ratios (liquidity, insurance adequacy) are prioritised over growth ratios (net worth).</li>
+<li>Risk assessment is typically a psychometric questionnaire gauging risk-taking capacity.</li>
+<li>Goal Planning and Feasibility Assessment test whether goals are realistic, with goal re-alignment and agreed communication.</li>
+<li>KYCR with the Objective Matrix, Time Priority Matrix and Risk Assessment Questionnaire moves from data to diagnosis to a personalised, feasible plan, revisited annually or after major life events.</li></ul>${C("recap")}`},
+{id:"s-assess",dim:"d4",num:"4.6",title:"Conceptual assessment",html:`
+<p>The chapter closes with 15 MCQs (with answer key) and 8 thought-provoking questions, all in the Practice tab. TP6, TP7 and TP8 can be worked with the Report Card and the tutor.</p>${C("mcq")}`}
+];
+const MCQ=[
+["The KYCR framework primarily exists to:",["Fulfil regulatory KYC obligations","Create standardized portfolios","Align advisory decisions with client realities","Maximize product sales"],2,"KYCR goes beyond KYC to fit advice to the client’s real position, goals and risk profile."],
+["Conservative income estimation is designed to:",["Inflate client affordability","Protect against overcommitment of resources","Reduce tax exposure","Increase investment allocation"],1,"Taking the lower value of variable income avoids planning on money that may not arrive."],
+["Aggressive expense estimation helps the planner:",["Encourage higher savings discipline","Avoid liquidity stress during planning","Reduce discretionary spending","Increase leverage capacity"],1,"Taking the higher value of variable expenses builds in a cushion."],
+["Surplus estimation is structurally important because it:",["Determines speculative capacity","Defines sustainable investment bandwidth","Measures tax efficiency","Predicts portfolio returns"],1,"CI − AE is what can sustainably fund goals (₹55,000 for Mr Raj)."],
+["A financial asset differs from a real asset because it:",["Is more liquid","Is always market-linked","Creates a parallel liability somewhere in the system","Generates higher returns"],2,"A share is a liability (Share Capital) for the company; gold creates no parallel liability."],
+["Risk tolerance assessment is primarily intended to:",["Classify investors into product categories","Prevent behavioural breakdown during volatility","Maximize portfolio performance","Eliminate downside risk"],1,"A portfolio the client cannot live with gets abandoned in a downturn."],
+["The Objective Matrix helps a planner:",["Select high-return assets","Prioritize goals structurally","Predict market direction","Eliminate client constraints"],1,"Primary × secondary objective gives 25 structured combinations."],
+["Liquidity planning exists to:",["Improve portfolio yield","Increase exposure to long-term illiquid assets","Avoid premature liquidation of long-term assets","Replace emergency insurance"],2,"Liquid reserves mean long-term assets need not be sold at the wrong time (option b as revised by the reviewer)."],
+["Constraints in planning function as:",["Performance barriers","Strategic boundaries defined by the client","Regulatory limitations","Asset allocation rules"],1,"Constraints are the client’s “don’ts”."],
+["The Time Priority Matrix primarily assists in:",["Return forecasting","Goal sequencing and execution order","Risk scoring","Tax optimization"],1,"It numbers the nine horizon × priority cells in planning order."],
+["Feasibility assessment prevents:",["Client ambition","Emotional investing","Structurally impossible plans","Market volatility"],2,"It checks goals against resources and time."],
+["Goal realignment becomes necessary when:",["Returns underperform","Resources and timelines conflict","Clients change advisors","Asset allocation drifts"],1,"Adjust the amount or the horizon when the goal is not feasible."],
+["Privacy and confidentiality in KYCR primarily protect:",["Advisor reputation","Client trust and legal integrity","Portfolio performance","Regulatory filings"],1,"See 4.2.5."],
+["Risk questionnaires are best interpreted as:",["Final truth about the investor","A behavioural indicator, not a guarantee","A regulatory formality","A performance predictor"],1,"Stated tolerance must be read alongside capacity and actual behaviour."],
+["KYCR ultimately transforms wealth management into:",["A product delivery system","A client-centric architecture","A compliance exercise","A mathematical model"],1,"Everything starts from the client."]
+];
+const TPQ=[
+["A client reports high income and asset ownership but has no structured documentation, unclear beneficiaries, and fragmented accounts. What does this reveal about the difference between financial success and financial design?","Success is accumulation; design is structure: CIF, nominations, consolidation, estate and succession planning."],
+["A client insists on maximizing returns even if it compromises liquidity and protection planning. What structural weakness does this introduce into their financial architecture?","Protective subjects (liquidity, insurance) before growth subjects; forced selling."],
+["Two clients with identical finances produce radically different outcomes: one follows the plan; the other repeatedly abandons it. What dimension of KYCR is being tested here?","Risk tolerance and behaviour; MCQ 6 and 14; regular review."],
+["A client aggressively optimizes taxes and leverage but becomes fragile to small cash-flow disruptions. What lesson emerges about resilience versus efficiency?","Commitment, liquidity and DTI ratios; a cushion costs some efficiency."],
+["A client feels restricted by structured planning but safer because of it. How should a professional interpret the relationship between structure and freedom?","Constraints as client-defined boundaries; communication preferences."],
+["A client owns real estate worth ₹5 crore but has no emergency fund and high personal debt. (a) Is the client wealthy or financially vulnerable? (b) Which KYCR dimension failed? (c) What immediate structural correction is required?","Try it in the Report Card: high net worth ratio, near-zero liquidity, high DTI."],
+["A high-income professional assumes future income growth will solve all financial gaps and avoids feasibility assessment. (a) What planning error is occurring? (b) How does conservative estimation protect the client? (c) What risk is being ignored?","CI = FI + lower value of VI; goal re-alignment."],
+["A client invests 90% of assets in illiquid instruments aligned with long-term growth goals. (a) What imbalance exists? (b) Which planning principle was violated? (c) How should the portfolio be restructured?","Liquidity (4.3.1.4 f), the emergency fund and the Time Priority Matrix."]
+];
+const strip=h=>h.replace(/<sup>/g,"^").replace(/<s>/g,"[print: ").replace(/<\/s>/g,"]").replace(/<tr>/g,"\n").replace(/<\/t[dh]>/g," | ").replace(/<br>/g,"\n").replace(/<\/p>|<\/li>|<\/div>|<\/aside>|<\/h4>/g,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&gt;/g,">").replace(/&lt;/g,"<").replace(/&nbsp;/g," ").replace(/\n\s*\n+/g,"\n").trim();
+const KNOW=S.map(s=>`## ${s.num} ${s.title}\n${strip(s.html).replace(/✎ Review comment[\s\S]*$/,"")}`).join("\n\n")
+ +"\n\n## Formulas used in the labs\nCI = fixed income + lower value of variable income. AE = fixed expenses + higher value of variable expenses. Surplus = CI - AE. Commitment ratio = total commitments / net monthly income x 100 (<=60% healthy, >60-70 monitor, >70-90 rebalance, >90 at risk). Liquidity ratio = liquid assets / total commitments, in months (3-6 stable income, 9-12 variable income). DTI = total loans / annual gross income; ready-reckoner ceiling = 0.10 x annuity factor(monthly rate, months)/12 (EMI = 10% of gross income). Insurance adequacy = life cover / annual income (10-20x screening heuristic; needs-based = income replacement + liabilities + goals - assets - existing cover). Net worth ratio = (assets - liabilities)/assets x 100. Risk questionnaire: 20 questions x 1-7 points, total 20-140; <44 low, 44-67 moderate, 68-92 high, >92 very high; Q5, Q6, Q7, Q8, Q14 reverse-scored."
+ +"\n\n## Review comments (reviewer corrections) on the printed chapter\n"+CMTS.map(c=>`${c.t}: ${strip(c.b)}`).join("\n")
+ +"\n\n## Thought-provoking questions\n"+TPQ.map((t,i)=>`${i+1}. ${t[0]}`).join("\n")
+ +"\n\n## Chapter MCQs with answers\n"+MCQ.map((m,i)=>`${i+1}. ${m[0]} Answer: ${m[1][m[2]]}`).join("\n");
+const CHUNKS=S.flatMap(s=>strip(s.html).split("\n").filter(x=>x.length>40&&!x.startsWith("✎")).map(t=>({sec:s,t})));
+
+/* ================= PROGRESS ================= */
+let done=new Set(store.get("done",[]));
+let mcqState=store.get("mcq",{});
+let visited=new Set(store.get("visited",[]));
+const learnable=S.filter(s=>!s.head);
+const TOOLS=["income","ratios","goals","risk","tutor"];
+function updateProgress(){
+  const secs=learnable.filter(s=>done.has(s.id)).length;
+  const right=Object.values(mcqState).filter(v=>v.ok).length,answered=Object.keys(mcqState).length;
+  const tools=TOOLS.filter(v=>visited.has(v)).length;
+  const pct=Math.round(100*(secs/learnable.length*0.55+answered/MCQ.length*0.3+tools/TOOLS.length*0.15));
+  $("#ringFg").style.strokeDashoffset=226.2*(1-pct/100);$("#ringTxt").textContent=pct+"%";
+  $("#progLabel").textContent=pct>=90?"Chapter mastered":pct>=60?"Well on your way":pct>=25?"Building momentum":pct>0?"Off to a start":"Just getting started";
+  $("#progDetail").textContent=`${secs} of ${learnable.length} sections · ${right}/${MCQ.length} MCQs correct · ${tools}/${TOOLS.length} tools used`;
+  DIMS.forEach(d=>{const all=learnable.filter(s=>s.dim===d.id),k=all.filter(s=>done.has(s.id)).length;const b=$(`#bar-${d.id}`);if(b)b.style.width=(all.length?100*k/all.length:0)+"%"});
+  $$("#toc a[data-s]").forEach(a=>{const ck=a.querySelector(".ck");if(ck)ck.textContent=done.has(a.dataset.s)?"✓":""});
+}
+
+/* ================= OVERVIEW + LEARN ================= */
+$("#dims").innerHTML=DIMS.map((d,i)=>`<a class="dim" href="#learn" data-jump="s-${d.id}">${i<3?'<span class="flow-arrow" aria-hidden="true">→</span>':""}<span class="step">${d.num}</span><h3>${d.title}</h3><ul>${d.items.map(x=>`<li>${x}</li>`).join("")}</ul><div class="bar"><i id="bar-${d.id}"></i></div></a>`).join("");
+const START=[["income","Surplus","Conservative income, aggressive expenses and a balance sheet split into financial and real assets."],["ratios","Diagnose","The five-ratio Financial Report Card with grades, an action plan and the DTI ready reckoner."],["goals","Prioritise","The 5 x 5 Objective Matrix and a Time Priority Matrix that orders the client's goals."],["risk","Profile","The page-101 Risk Analyzer: client name first, 20 questions, a downloadable assessment."]];
+$("#startCards").innerHTML=START.map(s=>`<a class="card" href="#${s[0]}" style="text-decoration:none;color:inherit;display:grid;gap:6px"><span class="eyebrow">${s[1]}</span><span style="font-size:14px;color:var(--muted)">${s[2]}</span><span style="color:var(--brass-ink);font-size:14px;font-weight:600">Open →</span></a>`).join("");
+$("#toc").innerHTML=S.map(s=>`<a href="#learn" data-jump="${s.id}" ${s.head?'class="d"':`data-s="${s.id}"`}><span class="mono">${s.num}</span><span>${s.title}</span>${s.head?"":'<span class="ck"></span>'}</a>`).join("");
+$("#sections").innerHTML=S.map(s=>`<article class="sec${s.head?" dimhead":""}" id="${s.id}">
+ <div class="h"><span class="mono">${s.num}</span><h3>${s.title}</h3></div>
+ <div class="prose">${s.html}</div>
+ ${s.head?"":`<div class="sec-actions"><button class="btn sm done-btn" data-done="${s.id}" aria-pressed="${done.has(s.id)}">${done.has(s.id)?"✓ Understood":"Mark as understood"}</button><button class="btn sm" data-explain="${s.id}">Explain</button><button class="btn sm" data-quiz="${s.id}">Quiz me</button></div>`}
+</article>`).join("");
+document.addEventListener("click",e=>{
+  const j=e.target.closest("[data-jump]");
+  if(j){e.preventDefault();go("learn");requestAnimationFrame(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"}));return}
+  const d=e.target.closest("[data-done]");
+  if(d){const id=d.dataset.done;done.has(id)?done.delete(id):done.add(id);store.set("done",[...done]);d.setAttribute("aria-pressed",done.has(id));d.textContent=done.has(id)?"✓ Understood":"Mark as understood";updateProgress();return}
+  const x=e.target.closest("[data-explain]");
+  if(x){const s=S.find(s=>s.id===x.dataset.explain);ask(`Explain section ${s.num} "${s.title}" so I really understand it. Use an example and end with one check-your-understanding question.`);return}
+  const q=e.target.closest("[data-quiz]");
+  if(q){const s=S.find(s=>s.id===q.dataset.quiz);go("practice");aiQuiz(s);return}
+  const g=e.target.closest("[data-go]");
+  if(g){const L=LOADERS[g.dataset.go];if(L&&g.dataset.load)L(g.dataset.load);go(g.dataset.go);return}
+  const a=e.target.closest("[data-ask]");
+  if(a){ask(a.dataset.ask);return}
+});
+function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200)}
+const segSet=(id,v)=>$$(id+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(v)));
+const LOADERS={};
+
+/* generic line chart */
+function lineChart(el,series,o){const W=760,H=o.h||300,L=64,R=16,T=14,B=34;
+  const xs0=Math.min(...series.flatMap(s=>s.pts.map(p=>p[0]))),xs1=Math.max(...series.flatMap(s=>s.pts.map(p=>p[0])));
+  let ymax=Math.max(1,...series.flatMap(s=>s.pts.map(p=>p[1])));const step=niceStep(ymax/4);ymax=Math.ceil(ymax/step)*step;
+  const X=x=>L+(x-xs0)/(xs1-xs0||1)*(W-L-R),Y=y=>T+(1-Math.max(0,y)/ymax)*(H-T-B);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||"Chart")}">`;
+  for(let v=0;v<=ymax+1e-6;v+=step)s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"></line><text x="${L-6}" y="${Y(v)+3}" text-anchor="end">${o.yf(v)}</text>`;
+  const xt=o.xstep||5;for(let x=Math.ceil(xs0/xt)*xt;x<=xs1;x+=xt)s+=`<text x="${X(x)}" y="${H-12}" text-anchor="middle">${x}</text>`;
+  s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"></line>`;
+  (o.marks||[]).forEach(m=>{s+=`<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${Y(0)}" style="stroke:${m.c||"var(--muted)"};stroke-dasharray:4 4"></line><text class="lbl" x="${X(m.x)+(m.anchor==="end"?-5:5)}" y="${T+12+(m.dy||0)}" text-anchor="${m.anchor||"start"}" style="fill:${m.c||"var(--muted)"}">${esc(m.t)}</text>`});
+  series.forEach(se=>{if(!se.pts.length)return;s+=`<path class="ln" d="${se.pts.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ")}" style="stroke:${se.c}${se.dash?";stroke-dasharray:6 5":""}"></path>`;
+    if(se.end){const p=se.pts[se.pts.length-1];s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" style="fill:${se.c}"></circle>`}});
+  el.innerHTML=s+"</svg>"}
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x||1))),m=x/p;return(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
+const crf=v=>v>=1e7?(v/1e7).toFixed(v%1e7?1:0)+" cr":v>=1e5?(v/1e5).toFixed(0)+" L":String(v);
+
+
+/* ================= HELPERS ================= */
+const r2=x=>Math.round(x*100)/100;
+const barRow=(l,w,c,v,mark)=>`<div><span>${l}</span><span class="t"><i style="width:${Math.max(0,Math.min(1,w))*100}%;background:${c}"></i>${mark!=null?`<s style="left:calc(${Math.max(0,Math.min(1,mark))*100}% - 1px)"></s>`:""}</span><span class="num mono">${v}</span></div>`;
+function bindIn(map,st,key,fn){Object.entries(map).forEach(([id,k])=>{const el=$("#"+id);if(!el)return;el.addEventListener("input",()=>{st[k]=parse(el.value);store.set(key,st);fn()});if(el.inputMode==="numeric")el.addEventListener("blur",()=>{el.value=fmt(st[k])})})}
+const putIn=(map,st)=>Object.entries(map).forEach(([id,k])=>{const el=$("#"+id);if(el)el.value=el.inputMode==="numeric"?fmt(st[k]):st[k]});
+const pct1=x=>(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(1)+"%";
+const sgn=n=>(n<0?"−":"+")+inr(Math.abs(n)).replace("−","");
+const nf=(n,d=0)=>isFinite(n)?n.toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d}):"–";
+/* line chart with a floating y-axis */
+function lineChart2(el,series,o){const W=760,H=o.h||280,L=64,R=16,T=14,B=34;const all=series.flatMap(s=>s.pts);
+  const x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0]));let lo=Math.min(...all.map(p=>p[1])),hi=Math.max(...all.map(p=>p[1]));if(o.y0!=null)lo=Math.min(lo,o.y0);if(o.y1!=null)hi=Math.max(hi,o.y1);
+  const step=niceStep((hi-lo||hi||1)/4);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi===lo)hi=lo+step;
+  const X=x=>L+(x-x0)/(x1-x0||1)*(W-L-R),Y=y=>T+(1-(y-lo)/(hi-lo))*(H-T-B);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||"Chart")}">`;
+  for(let v=lo;v<=hi+step/1e6;v+=step)s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"></line><text x="${L-6}" y="${Y(v)+3}" text-anchor="end">${o.yf(v)}</text>`;
+  const xt=o.xstep||1;for(let x=Math.ceil(x0/xt)*xt;x<=x1;x+=xt)s+=`<text x="${X(x)}" y="${H-12}" text-anchor="middle">${o.xf?o.xf(x):x}</text>`;
+  s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"></line>`;
+  series.forEach(se=>{if(!se.pts.length)return;s+=`<path class="ln" d="${se.pts.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ")}" style="stroke:${se.c}${se.dash?";stroke-dasharray:6 5":""}${se.w?";stroke-width:"+se.w:""}"></path>`;
+    if(se.dots)se.pts.forEach(p=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.5" style="fill:${se.c}"></circle>`})});
+  el.innerHTML=s+"</svg>"}
+const lk=v=>v>=1e7?(v/1e7).toFixed(2)+" cr":(v/1e5).toFixed(v%1e5?1:0)+" L";
+const yM=v=>{const a=Math.abs(v);return a>=1e7?(v/1e7).toFixed(a>=1e8?0:1)+" cr":a>=1e5?(v/1e5).toFixed(a>=1e6?0:1)+" L":a>=1e3?(v/1e3).toFixed(0)+"k":nf(v)};
+const rs2=n=>isFinite(n)?(n<0?"−":"")+"₹"+Math.abs(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}):"–";
+const P2=(x,d=2)=>isFinite(x)?(x<-5e-7?"−":"")+Math.abs(x*100).toFixed(d)+"%":"–";
+const leg=ss=>ss.filter(s=>s.n).map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join("");
+
+/* ================= TVM CORE (Excel conventions: money paid out is negative) ================= */
+const q_=(r,n)=>Math.pow(1+r,n);
+const xFV=(r,n,pmt,pv,t)=>Math.abs(r)<1e-12?-(pv+pmt*n):-(pv*q_(r,n)+pmt*(1+r*t)*(q_(r,n)-1)/r);
+const xPV=(r,n,pmt,fv,t)=>Math.abs(r)<1e-12?-(fv+pmt*n):-(fv+pmt*(1+r*t)*(q_(r,n)-1)/r)/q_(r,n);
+const xPMT=(r,n,pv,fv,t)=>Math.abs(r)<1e-12?-(pv+fv)/n:-(pv*q_(r,n)+fv)*r/((1+r*t)*(q_(r,n)-1));
+const xNPER=(r,pmt,pv,fv,t)=>{if(Math.abs(r)<1e-12)return pmt?-(pv+fv)/pmt:NaN;const z=pmt*(1+r*t)/r,v=(z-fv)/(pv+z);return v>0?Math.log(v)/Math.log(1+r):NaN};
+const tvG=(r,n,pmt,pv,fv,t)=>Math.abs(r)<1e-9?pv+pmt*n+fv:pv*q_(r,n)+pmt*(1+r*t)*(q_(r,n)-1)/r+fv;
+function xRATE(n,pmt,pv,fv,t){const g=r=>tvG(r,n,pmt,pv,fv,t);const bis=(a,b)=>{let ga=g(a);for(let k=0;k<100;k++){const m=(a+b)/2,gm=g(m);if((gm<0)===(ga<0)){a=m;ga=gm}else b=m}return(a+b)/2};
+  let a=0,ga=g(1e-7);for(let k=1;k<=800;k++){const b=k*0.0025,gb=g(b);if(isFinite(gb)&&(gb<0)!==(ga<0))return bis(a||1e-7,b);a=b;ga=gb}
+  a=-1e-7;ga=g(a);for(let k=1;k<=380;k++){const b=-k*0.0025,gb=g(b);if(isFinite(gb)&&(gb<0)!==(ga<0))return bis(b,a);a=b;ga=gb}return NaN}
+const ann=(r,n)=>Math.abs(r)<1e-12?n:(1-q_(r,-n))/r;
+
+/* ================= GENERIC MINI-LAB (Case Studio, Decision Desk) ================= */
+function mountLab(tabs,body,DEF,key){let st=Object.assign({k:Object.keys(DEF)[0],v:{}},store.get(key,{}));if(!DEF[st.k])st.k=Object.keys(DEF)[0];
+  $(tabs).innerHTML=Object.entries(DEF).map(([k,d])=>`<button class="step" role="tab" data-mk="${k}" style="font:inherit;color:inherit"><span class="mono">${d.tab[0]}</span><b>${d.tab[1]}</b><small style="color:var(--muted);font-size:12px">${d.tab[2]}</small></button>`).join("");
+  const dflt=k=>Object.fromEntries(DEF[k].f.map(f=>[f[0],f[2]]));const vals=k=>Object.assign(dflt(k),st.v[k]||{});const id=x=>`${key}-${x}`;
+  function render(){const k=st.k,d=DEF[k],v=vals(k);$$(tabs+" .step").forEach(b=>{const on=b.dataset.mk===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+    const fld=f=>f[3]==="s"?`<div class="field"><label for="${id(f[0])}">${f[1]}</label><select id="${id(f[0])}" data-f="${f[0]}">${f[4].map(o=>`<option value="${o[0]}"${String(v[f[0]])===String(o[0])?" selected":""}>${o[1]}</option>`).join("")}</select></div>`:`<div class="field"><label for="${id(f[0])}">${f[1]}</label><input id="${id(f[0])}" data-f="${f[0]}" inputmode="${f[3]==="m"?"numeric":"decimal"}" value="${f[3]==="m"?fmt(v[f[0]]):v[f[0]]}"></div>`;
+    const rows=[];for(let i=0;i<d.f.length;){const a=d.f[i],b=d.f[i+1];if(b&&!a[5]&&!b[5]){rows.push(`<div class="field-row">${fld(a)}${fld(b)}</div>`);i+=2}else{rows.push(fld(a));i++}}
+    $(body).innerHTML=`<div class="card" style="display:grid;gap:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow">${d.e}</div><h3 style="font-size:19px;margin-top:4px">${d.t}</h3></div><div class="presets">${Object.entries(d.pre||{}).map(([p,x])=>`<button class="btn sm" data-mp="${p}">${x[0]}</button>`).join("")}<button class="btn sm ghost" data-mp="_">${d.bk?"Book values":"Reset"}</button></div></div>
+      ${d.intro?`<p style="font-size:14.5px">${d.intro}</p>`:""}<div class="dl"><div class="form" style="display:grid;gap:12px">${rows.join("")}</div><div style="display:grid;gap:12px;min-width:0"><div class="grid3" id="${id("st")}"></div><div class="lc"><div id="${id("ch")}"></div><div class="legend" id="${id("lg")}"></div></div></div></div>
+      <div class="steps2" id="${id("sp")}"></div><div class="tbl-wrap" id="${id("tw")}"><table id="${id("tb")}"></table></div><div class="callout" id="${id("nt")}"></div><div id="${id("cm")}"></div></div>`;calc()}
+  function calc(){const k=st.k,d=DEF[k],v=vals(k),R=d.c(v),isB=JSON.stringify(v)===JSON.stringify(dflt(k));
+    $("#"+id("st")).innerHTML=R.st.map(s=>`<div class="stat"><small>${s[0]}</small><b${s[3]?` style="color:${s[3]}"`:""}>${s[1]}</b>${s[2]?`<small>${s[2]}</small>`:""}</div>`).join("");
+    if(R.ch){lineChart2($("#"+id("ch")),R.ch[0],R.ch[1]);$("#"+id("lg")).innerHTML=leg(R.ch[0])}else{$("#"+id("ch")).innerHTML="";$("#"+id("lg")).innerHTML=""}
+    $("#"+id("sp")).innerHTML=R.sp.map(x=>`<div>${x}</div>`).join("");
+    $("#"+id("tw")).hidden=!R.tb;if(R.tb)$("#"+id("tb")).innerHTML=`<thead><tr>${R.tb[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${R.tb[1].map(r=>`<tr>${r.map(c=>`<td class="n">${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
+    $("#"+id("nt")).innerHTML=(isB&&d.bk?`<b>Matches the book:</b> ${d.bk}. `:"")+R.nt;$("#"+id("cm")).innerHTML=(R.cm||[]).map(C).join("")}
+  $(tabs).addEventListener("click",e=>{const b=e.target.closest("[data-mk]");if(b){st.k=b.dataset.mk;store.set(key,st);render()}});
+  $(body).addEventListener("input",e=>{const el=e.target.closest("[data-f]");if(!el)return;const f=DEF[st.k].f.find(x=>x[0]===el.dataset.f);st.v[st.k]=Object.assign(vals(st.k),{[f[0]]:f[3]==="s"?(typeof f[2]==="number"?+el.value:el.value):parse(el.value)});store.set(key,st);calc()});
+  $(body).addEventListener("focusout",e=>{const el=e.target.closest("input[data-f]");if(el&&el.inputMode==="numeric")el.value=fmt(parse(el.value))});
+  $(body).addEventListener("click",e=>{const b=e.target.closest("[data-mp]");if(!b)return;const p=b.dataset.mp;if(p==="_")delete st.v[st.k];else st.v[st.k]=Object.assign(dflt(st.k),DEF[st.k].pre[p][1]);store.set(key,st);render()});
+  render();return{set(k,p){st.k=k;if(p==="_")delete st.v[k];else if(p)st.v[k]=Object.assign(dflt(k),DEF[k].pre[p][1]);store.set(key,st);render()}}}
+const xs=(a,b,s)=>{const o=[];for(let x=a;x<=b+1e-9;x+=s)o.push(+x.toFixed(6));return o};
+
+
+/* ================= KYCR CORE ================= */
+const f2=x=>isFinite(x)?(x<0?"−":"")+Math.abs(x).toFixed(2):"–";
+const p2=x=>isFinite(x)?(x<0?"−":"")+Math.abs(x).toFixed(2)+"%":"–";
+const ceil=(rate,yrs)=>{const m=rate/1200,n=yrs*12;return m>0?0.1*(1-Math.pow(1+m,-n))/m/12:0.1*n/12};
+const RATES=[6,7,8,9,10,11,12,13,14,15,16],TENS=xs(5,20,1);
+const GC={Pass:"var(--ok)",Monitor:"var(--warn)",Caution:"var(--bad)",Shortfall:"var(--bad)",Rebalance:"var(--bad)","At Risk":"var(--bad)"};
+const gcol=g=>GC[g.split(" ")[0]]||GC[g]||"var(--ink)";
+const pill=g=>`<span class="gp" style="--g:${gcol(g)}">${g}</span>`;
+const gCommit=r=>r<=60?"Pass (Healthy)":r<=70?"Monitor":r<=90?"Rebalance":"At Risk";
+const gLiq=(m,vari)=>vari?(m>=9?"Pass":m>=6?"Monitor":"Shortfall"):(m>=3?"Pass":m>=2?"Monitor":"Shortfall");
+const gDti=(d,c)=>d<=c?"Pass":"Caution";
+const gIns=x=>x>=10?"Pass":x>=7.5?"Monitor (marginally below range)":"Shortfall";
+const money=n=>Math.abs(n)>=1e7?cr(n):inr(n);
+const gNw=x=>x>=70?"Pass (Excellent)":x>=50?"Pass":x>=0?"Monitor":"At Risk";
+function reportCard(c){const cr=c.com/c.nmi*100,lq=c.liq/c.com,dti=c.loan/c.gross,cl=Math.round(ceil(c.rate,c.ten)*100)/100,ins=c.cover/c.gross,nw=(c.ta-c.tl)/c.ta*100;
+  return[{k:"cr",n:"Commitment Ratio",v:p2(cr),x:cr,r:"≤60% Healthy; >60%–70% Monitor",g:gCommit(cr),w:"Spending and EMI discipline",
+     a:cr>60?`Identify about ${money(c.com-0.6*c.nmi)} a month of trimmable semi-flexible spend to bring the ratio to 60%.`:"Keep commitments within 60% of income as income and EMIs change."},
+   {k:"lq",n:"Liquidity Ratio",v:nf(lq,2)+" months",x:lq,r:c.vari?"9–12 months (variable income)":"3–6 months (stable income)",g:gLiq(lq,c.vari),w:"Emergency preparedness",
+     a:lq<(c.vari?9:3)?`Build liquid reserves by about ${money((c.vari?9:3)*c.com-c.liq)} to reach ${c.vari?9:3} months of commitments.`:"Maintain the emergency fund in highly liquid instruments; a slight increase adds comfort."},
+   {k:"dti",n:"Debt-to-Income Ratio",v:f2(dti)+"x",x:dti,r:`Ceiling ≈ ${f2(cl)}x (${c.rate}%, ${c.ten} yrs)`,g:gDti(dti,cl),w:"Borrowing capacity and safety",
+     a:dti>cl?`Loans exceed the prudent ceiling by ${money(c.loan-cl*c.gross)} (maximum safe total loan ${money(cl*c.gross)}). Accelerate repayment, starting with the costliest loan, and avoid new debt.`:`Headroom of ${money(cl*c.gross-c.loan)} before the prudent ceiling.`},
+   {k:"ins",n:"Insurance Adequacy Ratio",v:f2(ins)+"x",x:ins,r:"10–20x (screening heuristic)",g:gIns(ins),w:"Income and liability protection",
+     a:ins<10?`Cover is ${money(10*c.gross-c.cover)} short of 10x income. Assess additional term cover on a needs basis: income replacement, liabilities${c.loan?` (${money(c.loan)})`:""}, dependants and goals.`:"Review cover on a needs basis after any life event."},
+   {k:"nw",n:"Net Worth Ratio",v:p2(nw),x:nw,r:"Rising trend; interpret with age and goals",g:gNw(nw),w:"Long-term solvency and leverage",
+     a:nw<50?"Leverage is high relative to assets; reduce debt before adding new borrowing.":"Sustain while the items above are addressed."}]}
+const PRI=["ins","lq","dti","cr","nw"];
+function plan(R){const bad=R.filter(r=>!r.g.startsWith("Pass")).sort((a,b)=>PRI.indexOf(a.k)-PRI.indexOf(b.k)),ok=R.filter(r=>r.g.startsWith("Pass"));
+  return bad.map((r,i)=>[["Highest priority","Second priority","Third priority","Fourth priority","Fifth priority"][i],r]).concat(ok.map(r=>["Maintain",r]))}
+const KAV={name:"Ms Kavya Reddy",age:34,vari:0,nmi:140000,com:95000,liq:300000,loan:1200000,rate:9,ten:7,gross:1680000,cover:15000000,ta:9500000,tl:1200000};
+
+/* ================= OVERVIEW ================= */
+{const R=reportCard(KAV);
+ $("#ov-rc").innerHTML=R.map(r=>`<div class="rcrow"><span>${r.n}</span><b class="num">${r.v}</b>${pill(r.g.replace(" (marginally below range)",""))}</div>`).join("");}
+
+/* ================= INCOME LAB ================= */
+const IL=mountLab("#il-tabs","#il-body",{
+ raj:{tab:["4.2.1","Income and surplus","Conservative vs aggressive"],e:"4.2.1 · Practice Illustration 4.1",t:"How much can Mr Raj safely commit to goals each month?",bk:"CI ₹1,60,000, AE ₹1,05,000, surplus ₹55,000 a month",
+  intro:"Enter fixed amounts and the range of the variable ones. The planner takes the <b>lower</b> value of variable income and the <b>higher</b> value of variable expenses.",
+  pre:{tp7:["TP7: income growth assumed",{fi:250000,vlo:0,vhi:150000,fe:180000,elo:40000,ehi:60000}]},
+  f:[["fi","Fixed income (₹/month)",150000,"m"],["fe","Fixed expenses (₹/month)",80000,"m"],["vlo","Variable income, lower (₹)",10000,"m"],["elo","Variable expenses, lower (₹)",15000,"m"],["vhi","Variable income, higher (₹)",30000,"m"],["ehi","Variable expenses, higher (₹)",25000,"m"]],
+  c(v){const ci=v.fi+v.vlo,ae=v.fe+v.ehi,s=ci-ae,best=v.fi+v.vhi-v.fe-v.elo,mid=v.fi+(v.vlo+v.vhi)/2-v.fe-(v.elo+v.ehi)/2;
+   return{st:[["Conservative income",inr(ci),"FI + lower VI"],["Aggressive expenses",inr(ae),"FE + higher VE"],["Plannable surplus",inr(s),"per month",s<0?"var(--bad)":"var(--ok)"]],
+    sp:[`CI = ${nf(v.fi)} + ${nf(v.vlo)} = <b>${inr(ci)}</b>`,`AE = ${nf(v.fe)} + ${nf(v.ehi)} = <b>${inr(ae)}</b>`,`Surplus = CI − AE = <b>${inr(s)}</b> a month, ${inr(12*s)} a year`],
+    tb:[["Scenario","Income","Expenses","Surplus"],[["Conservative (used for planning)",inr(ci),inr(ae),`<b>${inr(s)}</b>`],["Mid-point",inr(v.fi+(v.vlo+v.vhi)/2),inr(v.fe+(v.elo+v.ehi)/2),inr(mid)],["Optimistic (not used)",inr(v.fi+v.vhi),inr(v.fe+v.elo),inr(best)]]],
+    nt:`Planning on the optimistic ${inr(best)} would commit ${inr(best-s)} a month that may never arrive. The conservative surplus is the <b>sustainable investment bandwidth</b> (MCQ 4).`+(s<0?" A negative surplus means goals must be re-aligned before any new commitment.":""),cm:["ie"]}}},
+ bs:{tab:["4.2.2","Assets and liabilities","Financial vs real"],e:"4.2.2 · assets and liabilities analysis",t:"Which assets are financial, which are real, and what is truly owned?",bk:"Arjun: ₹80 lakh of assets and ₹45 lakh of loans give a net worth ratio of 43.75% (the split of his assets is illustrative)",
+  intro:"An asset is <b>financial</b> if its creation creates a parallel liability somewhere (shares, bonds, deposits, fund units); it is <b>real</b> if it does not (property, gold, vehicles).",
+  pre:{tp6:["TP6: ₹5 crore of real estate",{prop:50000000,gold:0,veh:1500000,sh:500000,mf:0,dep:100000,hl:0,ol:9000000}]},
+  f:[["prop","Property (real)",5500000,"m"],["sh","Shares (financial)",1000000,"m"],["gold","Gold and jewellery (real)",400000,"m"],["mf","Mutual fund units, bonds (financial)",500000,"m"],["veh","Vehicles (real)",0,"m"],["dep","Bank deposits and cash (financial)",600000,"m"],["hl","Home loan",4000000,"m"],["ol","Other loans and card dues",500000,"m"]],
+  c(v){const fin=v.sh+v.mf+v.dep,real=v.prop+v.gold+v.veh,ta=fin+real,tl=v.hl+v.ol,nw=ta-tl,r=nw/ta*100;
+   return{st:[["Total assets",cr(ta),`${pc(fin/ta,0)} financial · ${pc(real/ta,0)} real`],["Net worth",cr(nw),"assets − liabilities",nw<0?"var(--bad)":""],["Net worth ratio",p2(r),gNw(r),gcol(gNw(r))]],
+    sp:[`Financial = shares + funds/bonds + deposits = ${cr(fin)}; real = property + gold + vehicles = ${cr(real)}`,`Net worth ratio = (${cr(ta)} − ${cr(tl)}) ÷ ${cr(ta)} × 100 = <b>${p2(r)}</b>`,`Liquid (deposits and cash) = ${cr(v.dep)}, ${pc(v.dep/ta,1)} of assets`],
+    tb:[["Item","Type","Parallel liability","Amount"],[["Property","Real","none","₹"+fmt(v.prop)],["Gold and jewellery","Real","none","₹"+fmt(v.gold)],["Vehicles","Real","none","₹"+fmt(v.veh)],["Shares","Financial","company’s share capital","₹"+fmt(v.sh)],["Fund units, bonds","Financial","fund / issuer","₹"+fmt(v.mf)],["Deposits and cash","Financial","bank’s deposit liability","₹"+fmt(v.dep)],["Loans","Liability","—","−₹"+fmt(tl)]]],
+    nt:`A rising net worth ratio may indicate declining leverage, but it must be read with age, asset composition, liabilities and goals.${v.dep<0.05*ta?" <b>Watch liquidity:</b> deposits are under 5% of assets, so an emergency could force the sale of property or investments (TP6).":""}`,cm:["nw"]}}}
+},"ilab");
+
+/* ================= RATIOS LAB ================= */
+const heat=(rate,ten,mark)=>{const rows=RATES.map(r=>[`${r}%`].concat(TENS.map(t=>{const c=ceil(r,t),on=r===rate&&t===ten,a=Math.round((c-0.34)/(1.16-0.34)*70)+8;return`<span class="hm${on?" on":""}" style="--a:${a}%">${c.toFixed(2)}</span>`})));return[["Rate \\ years"].concat(TENS.map(String)),rows]};
+const RL=mountLab("#rl-tabs","#rl-body",{
+ cr:{tab:["4.2.3.1","Commitment","Neha"],e:"4.2.3.1 · Practice Illustration 4.2",t:"How much of Neha’s income is already spoken for?",bk:"73,000 ÷ 1,20,000 = 60.83%, Monitor Closely",
+  pre:{kav:["Kavya",{com:95000,inc:140000}]},f:[["com","Total monthly commitments (₹)",73000,"m"],["inc","Net monthly income (₹)",120000,"m"]],
+  c(v){const r=v.com/v.inc*100,g=gCommit(r);return{st:[["Commitment ratio",p2(r),"of net income",gcol(g)],["Zone",g,"reviewed bands",gcol(g)],["Trim to reach 60%",r>60?inr(v.com-0.6*v.inc):"–","a month"]],
+   sp:[`${fmt(v.com)} ÷ ${fmt(v.inc)} × 100 = <b>${p2(r)}</b>`],tb:[["Band","Range","Zone"],[["Healthy","≤60%",r<=60?"◀ here":""],["Monitor Closely","&gt;60%–70%",r>60&&r<=70?"◀ here":""],["Rebalance","&gt;70%–90%",r>70&&r<=90?"◀ here":""],["At Risk","&gt;90%",r>90?"◀ here":""]]],
+   nt:"Commitments include SIPs and other savings in the chapter’s examples (the reviewer’s footnote to Kavya’s case), so a high ratio can partly reflect saving. Read it with the surplus from 4.2.1.",cm:["cr"]}}},
+ lq:{tab:["4.2.3.2","Liquidity","Aakash"],e:"4.2.3.2 · Practice Illustration 4.3",t:"How many months could Aakash last without income?",bk:"6,30,000 ÷ 70,000 = 9 months, right for variable income",
+  pre:{kav:["Kavya",{liq:300000,com:95000,vari:0}]},f:[["liq","Liquid assets: cash, FDs, liquid funds (₹)",630000,"m"],["com","Total monthly commitments (₹)",70000,"m"],["vari","Income",1,"s",[[0,"Stable (salaried)"],[1,"Variable (freelance, business) or dependants"]],1]],
+  c(v){const m=v.liq/v.com,lo=v.vari?9:3,hi=v.vari?12:6,g=gLiq(m,v.vari);return{st:[["Liquidity ratio",nf(m,2)+" months","of commitments",gcol(g)],["Prudent range",`${lo}–${hi} months`,v.vari?"variable income":"stable income"],["Grade",g,m<lo?`short by ${inr(lo*v.com-v.liq)}`:"",gcol(g)]],
+   sp:[`${fmt(v.liq)} ÷ ${fmt(v.com)} = <b>${nf(m,2)} months</b>`],nt:`A variable income needs a deeper cushion (9–12 months) than a salary (3–6 months; Chapter 6). Above ${hi} months, the excess may be better invested for goals.`}}},
+ dti:{tab:["4.2.3.3","Debt-to-Income","Ravi + reckoner"],e:"4.2.3.3 · Practice Illustration 4.4 and the ready reckoner",t:"How much loan can Ravi safely carry?",bk:"DTI 1.50 against a ceiling of 0.87; maximum safe loan ₹8,70,000",
+  intro:"The highlighted cell is the ceiling for your rate and tenure. Every printed value is reproduced by one rule: the EMI uses 10% of annual gross income.",
+  pre:{kav:["Kavya (9%, 7 yrs)",{loan:1200000,inc:1680000,rate:9,ten:7}]},f:[["loan","Total loan amount (₹)",1500000,"m"],["inc","Annual gross income (₹)",1000000,"m"],["rate","Rate of interest (% p.a.)",8,"s",RATES.map(r=>[r,r+"%"])],["ten","Tenure (years)",15,"s",TENS.map(t=>[t,t+" years"])]],
+  c(v){const d=v.loan/v.inc,c=ceil(v.rate,v.ten),m=v.rate/1200,n=v.ten*12,emi=m?v.loan*m/(1-Math.pow(1+m,-n)):v.loan/n,g=gDti(d,c);
+   return{st:[["DTI",f2(d)+"x","loan ÷ income",gcol(g)],["Prudent ceiling",f2(c)+"x",`${v.rate}%, ${v.ten} years`],["Maximum safe loan",inr(Math.round(c*100)/100*v.inc),"ceiling × income"]],
+    sp:[`DTI = ${fmt(v.loan)} ÷ ${fmt(v.inc)} = <b>${f2(d)}</b>`,`Ceiling = 0.10 × [1 − (1 + ${v.rate}%/12)<sup>−${n}</sup>] ÷ (${v.rate}%/12) ÷ 12 = <b>${f2(c)}</b>`,`EMI on ${inr(v.loan)} = ${inr(emi)} a month, ${pc(emi*12/v.inc,1)} of gross income (prudent: 10%)`],
+    tb:heat(v.rate,v.ten),nt:d>c?`<b>Caution:</b> the bank may approve ${inr(v.loan)}, but the prudent loan-to-annual-income multiple is ${f2(c)}; borrowing ${inr(v.loan-Math.round(c*100)/100*v.inc)} less keeps the EMI sustainable through income shocks or rate rises.`:"Within the prudent ceiling.",cm:["dti"]}}},
+ ins:{tab:["4.2.3.4","Insurance adequacy","Rahul"],e:"4.2.3.4 · Practice Illustration 4.5, with the reviewer’s needs-based check",t:"Is Rahul’s life cover enough for his family?",bk:"20,00,000 ÷ 15,00,000 = 1.33x, grossly inadequate",
+  intro:"The 10–20x multiple is a screening heuristic. The needs-based estimate adds income replacement, liabilities and goals, then subtracts assets available and existing cover.",
+  pre:{kav:["Kavya",{cover:15000000,inc:1680000,loans:1200000,yrs:20,rep:70,goals:0,assets:300000}]},
+  f:[["cover","Existing life cover (₹)",2000000,"m"],["inc","Annual income (₹)",1500000,"m"],["loans","Outstanding loans (₹)",5500000,"m"],["goals","Goals to fund for dependants (₹)",0,"m"],["yrs","Years of income to replace",10,"p"],["rep","Share of income to replace (%)",70,"p"],["assets","Assets available to the family (₹)",0,"m",null,1]],
+  c(v){const x=v.cover/v.inc,g=gIns(x),need=v.inc*v.rep/100*v.yrs+v.loans+v.goals-v.assets,gap=Math.max(0,need-v.cover);
+   return{st:[["Cover multiple",f2(x)+"x","of annual income",gcol(g)],["Heuristic (10–20x)",`${cr(10*v.inc)}–${cr(20*v.inc)}`,"screening range"],["Needs-based gap",cr(gap),`need ${cr(need)}`,gap>0?"var(--bad)":"var(--ok)"]],
+    sp:[`Ratio = ${fmt(v.cover)} ÷ ${fmt(v.inc)} = <b>${f2(x)}x</b>`,`Needs = ${fmt(v.inc)} × ${v.rep}% × ${v.yrs} yrs + loans ${fmt(v.loans)} + goals ${fmt(v.goals)} − assets ${fmt(v.assets)} = <b>${cr(need)}</b>`,`Additional term cover suggested ≈ <b>${cr(gap)}</b>`],
+    nt:"An undiscounted needs estimate (illustrative inputs). Chapter 6 develops income-replacement methods in detail. A protection shortfall is addressed before any growth goal.",cm:["ins"]}}},
+ nw:{tab:["4.2.3.5","Net worth","Arjun"],e:"4.2.3.5 · Practice Illustration 4.6",t:"How much of Arjun’s balance sheet does he truly own?",bk:"35,00,000 ÷ 80,00,000 = 43.75%",
+  pre:{kav:["Kavya",{ta:9500000,tl:1200000,age:34}]},f:[["ta","Total assets (₹)",8000000,"m"],["tl","Total liabilities (₹)",4500000,"m"],["age","Age",40,"p"]],
+  c(v){const r=(v.ta-v.tl)/v.ta*100,g=gNw(r);return{st:[["Net worth",cr(v.ta-v.tl),"assets − liabilities"],["Net worth ratio",p2(r),"of assets owned outright",gcol(g)],["Leverage",p2(100-r),"financed by loans"]],
+   sp:[`(${fmt(v.ta)} − ${fmt(v.tl)}) ÷ ${fmt(v.ta)} × 100 = <b>${p2(r)}</b>`],nt:`At ${v.age}, ${r<50&&v.age<45?"a ratio below 50% is common for a recent home buyer; what matters is a rising trend as loans are repaid.":r<70&&v.age>=50?"a ratio below 70% approaching retirement deserves attention: leverage should be falling.":"read the ratio with the client’s age, asset mix, liabilities and goals."}`,cm:["nw"]}}}
+},"rlab");
+
+/* ---------- consolidated report card ---------- */
+const RCF=[["name","Client name","t"],["age","Age","p"],["nmi","Net monthly income (₹)","m"],["com","Monthly commitments incl. savings (₹)","m"],["liq","Liquid assets (₹)","m"],["vari","Income type","s"],["loan","Existing loans outstanding (₹)","m"],["gross","Annual gross income (₹)","m"],["rate","Average loan rate (%)","p"],["ten","Outstanding tenure (years)","p"],["cover","Life insurance cover (₹)","m"],["ta","Total assets (₹)","m"],["tl","Total liabilities (₹)","m"]];
+const RCP={kavya:["Kavya Reddy (book)",KAV],tp6:["TP6: property-rich client",{name:"TP6 client",age:48,vari:0,nmi:300000,com:240000,liq:50000,loan:9000000,rate:11,ten:5,gross:4200000,cover:10000000,ta:52500000,tl:9000000}]};
+let RC=Object.assign({},KAV,store.get("rc",{})),rcP=store.get("rcp","kavya");
+function rcForm(){$("#rc-f").innerHTML=RCF.map(f=>f[2]==="s"?`<div class="field"><label for="rc-${f[0]}">${f[1]}</label><select id="rc-${f[0]}" data-rc="vari"><option value="0"${RC.vari?"":" selected"}>Stable (salaried)</option><option value="1"${RC.vari?" selected":""}>Variable or dependants</option></select></div>`:`<div class="field"><label for="rc-${f[0]}">${f[1]}</label><input id="rc-${f[0]}" data-rc="${f[0]}" inputmode="${f[2]==="m"?"numeric":f[2]==="t"?"text":"decimal"}" value="${f[2]==="m"?fmt(RC[f[0]]):esc(RC[f[0]])}"></div>`).join("");rcCalc()}
+function rcCalc(){const R=reportCard(RC),P=plan(R),isK=JSON.stringify(RC)===JSON.stringify(KAV);
+  $("#rc-title").textContent=(RC.name||"Client")+"’s report card";
+  $("#rc-tab").innerHTML=`<thead><tr><th>Ratio</th><th>Result</th><th>Prudent range</th><th>Grade</th><th>What it tells you</th></tr></thead><tbody>${R.map(r=>`<tr><td><b>${r.n}</b></td><td class="n"><b>${r.v}</b></td><td>${r.r}</td><td>${pill(r.g)}</td><td>${r.w}</td></tr>`).join("")}</tbody>`;
+  $("#rc-plan").innerHTML=P.map(([h,r])=>`<li><b>${h} · ${r.n} (${r.v}).</b> ${r.a}</li>`).join("");
+  const nb=R.filter(r=>!r.g.startsWith("Pass")).length;
+  $("#rc-note").innerHTML=(isK?"<b>Matches the book:</b> 67.9% Monitor, 3 months Pass (3.16), 0.71x Caution against ~0.52x, 8.93x Monitor, 87.4% Pass; priorities insurance, then DTI, then commitments. ":"")+`${5-nb} pass${5-nb===1?"":"es"} and ${nb} flag${nb===1?"":"s"}. Protective subjects (insurance, liquidity) come before growth subjects, because a shortfall there exposes the household to immediate risk.`;
+  store.set("rc",RC);store.set("rcp",rcP)}
+const rcSet=k=>{RC=Object.assign({},RCP[k][1]);rcP=k;rcForm()};
+$("#rc-pre").innerHTML=Object.entries(RCP).map(([k,p])=>`<button class="btn sm" data-rcp="${k}">${p[0]}</button>`).join("")+`<button class="btn sm primary" id="rc-dl">Download report card</button>`;
+$("#rc-pre").addEventListener("click",e=>{const b=e.target.closest("[data-rcp]");if(b)rcSet(b.dataset.rcp);else if(e.target.id==="rc-dl")rcDownload()});
+$("#rc-f").addEventListener("input",e=>{const t=e.target.closest("[data-rc]");if(!t)return;const k=t.dataset.rc;RC[k]=k==="name"?t.value:k==="vari"?+t.value:parse(t.value);rcCalc()});
+$("#rc-f").addEventListener("focusout",e=>{const t=e.target.closest("input[data-rc]");if(t&&t.inputMode==="numeric")t.value=fmt(parse(t.value))});
+$("#rc-cmt").innerHTML=C("kav");rcForm();
+
+/* ================= DOWNLOAD + PRINT ================= */
+const dlP=(window.claude&&window.claude.use)?Promise.resolve(window.claude.use("downloads")).catch(()=>null):Promise.resolve(null);
+async function saveFile(filename,data){let d=null;try{d=await dlP}catch(e){d=null}
+  if(d){try{await d.save({filename,data});toast("Saved "+filename);return}catch(e){if(e&&e.code==="declined"){toast("Download cancelled");return}if(e&&e.code==="rate_limited"){toast("A download is already waiting for confirmation");return}if(e&&e.code==="host_unavailable"){toast("This app cannot save files; open the page in a browser");return}}}
+  try{const u=URL.createObjectURL(new Blob([data],{type:filename.endsWith(".csv")?"text/csv":"text/html"}));const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Downloading "+filename)}catch(e){toast("Download is not available here; use Print / Save as PDF")}}
+function printHtml(inner){let p=$("#printArea");if(!p){p=document.createElement("div");p.id="printArea";document.body.appendChild(p)}p.innerHTML=inner;document.documentElement.classList.add("printing");
+  const done=()=>{document.documentElement.classList.remove("printing");window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);setTimeout(()=>{try{window.print()}catch(e){toast("Printing is blocked here; download the report and print it")}setTimeout(done,1500)},60)}
+const fileSafe=s=>(s||"Client").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")||"Client";
+const RPCSS=`body{font:14px/1.5 Georgia,'Times New Roman',serif;color:#1d1d1b;background:#fff;margin:0}.rp{max-width:760px;margin:0 auto;padding:28px 26px}.rp h1{font-size:24px;margin:2px 0 4px}.rp h2{font-size:16px;margin:22px 0 8px;border-bottom:1px solid #d9d4c7;padding-bottom:4px}.rp .bk{font:600 11px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a6a2c}.rp .meta{font:13px Arial,sans-serif;color:#555;display:flex;gap:18px;flex-wrap:wrap}.rp table{width:100%;border-collapse:collapse;font:12.5px/1.4 Arial,sans-serif}.rp th,.rp td{border-bottom:1px solid #e4e0d6;padding:6px 6px;text-align:left;vertical-align:top}.rp th{background:#f5f2ea}.rp .big{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid #d9d4c7;border-radius:10px;padding:14px 16px}.rp .big b{font-size:34px}.rp .tag{display:inline-block;border-radius:99px;padding:3px 10px;color:#fff;font:600 12px Arial,sans-serif}.rp svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}.rp .note{font:12.5px/1.5 Arial,sans-serif;color:#444;background:#f7f5ef;border-left:3px solid #b08a3e;padding:8px 12px;margin:10px 0}.rp .sig{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px;font:12px Arial,sans-serif}.rp .sig div{border-top:1px solid #333;padding-top:4px}.rp .ft{font:11px Arial,sans-serif;color:#777;margin-top:26px}@media print{.rp{padding:0}}`;
+const wrapDoc=(title,body)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${RPCSS}</style></head><body>${body}</body></html>`;
+function rcDoc(){const R=reportCard(RC),P=plan(R);return`<div class="rp"><div class="bk">Wealth Management and Financial Planning Analytics · Chapter 4 · KYCR</div><h1>Financial Report Card</h1><div class="meta"><span><b>Client:</b> ${esc(RC.name||"—")}</span><span><b>Age:</b> ${esc(RC.age)}</span><span><b>Date:</b> ${new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}</span></div>
+<h2>Consolidated report card</h2><table><tr><th>Ratio</th><th>Result</th><th>Prudent range</th><th>Grade</th><th>What it tells you</th></tr>${R.map(r=>`<tr><td><b>${r.n}</b></td><td>${r.v}</td><td>${r.r}</td><td><b>${r.g}</b></td><td>${r.w}</td></tr>`).join("")}</table>
+<h2>Prioritised action plan</h2><ol>${P.map(([h,r])=>`<li><b>${h} · ${r.n}.</b> ${r.a}</li>`).join("")}</ol>
+<h2>Inputs</h2><table>${RCF.filter(f=>f[0]!=="name").map(f=>`<tr><td>${f[1]}</td><td>${f[0]==="vari"?(RC.vari?"Variable or dependants":"Stable"):f[2]==="m"?inr(RC[f[0]]):esc(RC[f[0]])}</td></tr>`).join("")}</table>
+<div class="note">Ratios are screening tools (Chapter 4, 4.2.3). DTI ceiling from the ready reckoner (EMI at 10% of gross income). Review annually or after any major life event.</div><div class="sig"><div>Client signature</div><div>Wealth manager</div></div></div>`}
+function rcDownload(){saveFile(`Financial_Report_Card_${fileSafe(RC.name)}.html`,wrapDoc("Financial Report Card · "+(RC.name||"Client"),rcDoc()))}
+
+/* ================= GOAL PLANNER ================= */
+const OBJ=[["G","Growth","Capital earnings: equity, commodity, currency, tradable debt, mutual funds, real estate, art and collectibles."],["RI","Regular Income","Revenue earnings: debt, fixed deposits, dividend-paying equity, mutual funds, real estate, preference shares."],["S","Safety","G-Secs, SDLs, RBI bonds, high-rated secured corporate bonds, T-Bills, CDs, money market funds, Post Office deposits, PF."],["L","Liquidity","Cash, savings, FDs and liquid funds sized to short-term needs and the emergency fund (Cash Net)."],["TP","Tax Planning","Tax-efficient strategies, tax-loss harvesting, timing of capital gains, gifting, estate and succession tools."]];
+let OM=store.get("om",[0,2]);
+function omDraw(){const[p,s]=OM;
+  $("#om-grid").innerHTML=`<div class="omh"></div>`+OBJ.map(o=>`<div class="omh">${o[0]}<small>primary</small></div>`).join("")+OBJ.map((so,i)=>`<div class="omh r">${so[0]}<small>secondary</small></div>`+OBJ.map((po,j)=>`<button class="omc${j===p&&i===s?" on":""}${i===j?" d":""}" data-om="${j},${i}" aria-label="Primary ${po[1]}, secondary ${so[1]}">${po[0]}<sub>${so[0]}</sub></button>`).join("")).join("");
+  const P=OBJ[p],Q=OBJ[s];$("#om-out").innerHTML=`<div class="eyebrow">Selected combination</div><h3 style="font-size:22px;margin:4px 0">${P[0]}<sub>${Q[0]}</sub> · ${P[1]} first${p===s?" (single objective)":`, ${Q[1]} second`}</h3>
+   <p style="font-size:14px"><b>Core (primary, ${P[1]}):</b> ${P[2]}</p>${p===s?"":`<p style="font-size:14px"><b>Supporting (secondary, ${Q[1]}):</b> ${Q[2]}</p>`}
+   <p style="font-size:13.5px;color:var(--muted)">${p===s?"A pure objective: the whole portfolio is built around one aim.":`Swap them (${Q[0]}<sub>${P[0]}</sub>) and the same two objectives produce a different portfolio, because the core changes.`} Every choice must still respect the client’s constraints and risk tolerance.</p>`;store.set("om",OM)}
+$("#om-grid").addEventListener("click",e=>{const b=e.target.closest("[data-om]");if(b){OM=b.dataset.om.split(",").map(Number);omDraw()}});
+const GD=()=>[["Top up emergency fund",0.5,"H"],["Family vacation",1,"L"],["Clear personal loan",1.5,"H"],["Second car",3,"L"],["Home upgrade",6,"M"],["Child’s higher education",12,"H"],["Retirement",26,"M"]];
+let GL=store.get("goals",GD());
+const hz=y=>y<=1?0:y<=3?1:2,PR={H:0,M:1,L:2},CODE=(y,p)=>["S","M","L"][hz(y)]+"T"+p,ORD=(y,p)=>PR[p]*3+hz(y)+1;
+function gDraw(){$("#g-rows").innerHTML=GL.map((g,i)=>`<div class="grow"><input data-g="${i}" data-k="0" value="${esc(g[0])}" aria-label="Goal ${i+1}"><input data-g="${i}" data-k="1" inputmode="decimal" value="${g[1]}" aria-label="Years to goal ${i+1}"><select data-g="${i}" data-k="2" aria-label="Priority of goal ${i+1}">${["H","M","L"].map(p=>`<option value="${p}"${g[2]===p?" selected":""}>${{H:"High",M:"Moderate",L:"Low"}[p]}</option>`).join("")}</select><button class="btn sm ghost" data-gx="${i}" aria-label="Remove goal">✕</button></div>`).join("");gCalc()}
+function gCalc(){const cells=Array.from({length:9},()=>[]);GL.forEach(g=>{if(g[0])cells[ORD(+g[1]||0,g[2])-1].push(g)});
+  $("#tpm").innerHTML=`<div class="omh"></div>${["Short ≤1 yr","Medium 1–3 yrs","Long &gt;3 yrs"].map(h=>`<div class="omh">${h}</div>`).join("")}`+["H","M","L"].map((p,pi)=>`<div class="omh r">${{H:"High",M:"Moderate",L:"Low"}[p]}</div>`+[0,1,2].map(h=>{const n=pi*3+h+1,c=cells[n-1];return`<div class="tpc${c.length?" on":""}"><span class="mono">${["S","M","L"][h]}T${p} · ${n}</span>${c.map(g=>`<b>${esc(g[0])}</b>`).join("")}</div>`}).join("")).join("");
+  const s=GL.filter(g=>g[0]).map(g=>[ORD(+g[1]||0,g[2]),g]).sort((a,b)=>a[0]-b[0]||a[1][1]-b[1][1]);
+  $("#g-order").innerHTML=s.map(([o,g])=>`<li><span class="mono">${CODE(+g[1]||0,g[2])}</span> <b>${esc(g[0])}</b> <small>in ${g[1]} yr${+g[1]===1?"":"s"}</small></li>`).join("");store.set("goals",GL)}
+$("#g-rows").addEventListener("input",e=>{const t=e.target.closest("[data-g]");if(!t)return;const g=GL[+t.dataset.g],k=+t.dataset.k;g[k]=k===1?parse(t.value):t.value;gCalc()});
+$("#v-goals").addEventListener("click",e=>{const x=e.target.closest("[data-gx]");if(x){GL.splice(+x.dataset.gx,1);gDraw()}else if(e.target.id==="g-add"){GL.push(["New goal",2,"M"]);gDraw()}else if(e.target.id==="g-reset"){GL=GD();gDraw()}});
+$("#g-cmt").innerHTML=C("om")+C("tpm");omDraw();gDraw();
+
+/* ================= RISK ANALYZER ================= */
+const LK=["Strongly Agree","Agree","Somewhat Agree","Undecided","Somewhat Disagree","Disagree","Strongly Disagree"];
+const RQ=[
+["I can understand financial and investment terms without difficulty.",LK],
+["I am comfortable with financial risk, knowing there can be increases and decreases in the value of my investments.",LK],
+["In March 2020, the Indian stock market index Nifty dropped by approximately 23%. This meant that ₹1,00,000 invested in the Indian stock market at the beginning of March 2020 was worth ₹77,000 at the end of March 2020. If a similar event were to occur again in your lifetime, what would you do with your investment?",["I would double my investment.","I would significantly increase my investment.","I would slightly increase my investment.","I would neither buy nor sell.","I would slightly decrease my investment.","I would significantly decrease my investment.","I would sell my entire investment."]],
+["If equity represents high risk and bonds represent low risk, which portfolio best suits your desired level of risk and return?",["100% equities","80% equities · 20% bonds","60% equities · 40% bonds","50% equities · 50% bonds","40% equities · 60% bonds","20% equities · 80% bonds","100% bonds"]],
+["I would describe my past financial decisions as aggressive.",LK],
+["I would feel anxious if my investments were performing negatively.",LK],
+["I want to minimise short-term volatility in the value of my investments more than I want to keep up with inflation.",LK],
+["In the event of an emergency (e.g. a personal or financial crisis) I want to sell some of my investments within a few days.",LK],
+["I am willing to invest in assets with a limited track record in search of higher returns.",LK],
+["When I think of the word risk, I associate it with the word opportunity.",LK],
+["I consider myself an experienced stock market investor.",LK],
+["I believe I need to take greater investment risk to meet my financial goals.",LK],
+["I am more concerned with maximising returns than minimising losses.",LK],
+["If my investments fall in value during the first two years, I would want to sell them immediately.",LK],
+["If my investments fall in value during the first two years, I would want to wait an extra 1–3 years to see if they recover.",LK],
+["If my investments fall in value during the first two years, I would want to wait an extra 4 or more years to see if they recover.",LK],
+["In 2008, due to a global shock, stock markets dropped by approximately 44%: ₹1,00,000 invested at the beginning of 2008 would have been worth ₹56,000 at the end of 2008. In 2009, markets rose by approximately 36%: ₹1,00,000 invested at the beginning of 2009 would have been worth ₹1,36,000 at the end of 2009. To what extent do you agree with the statement “I am comfortable with this kind of volatility”?",LK],
+["Some investments undergo long periods of under-performance. For example, the average annual return of the Indian stock market was 3.32% between 1996 and 2002 and 0.91% between 2010 and 2013. To what extent do you agree with the statement “I am willing to maintain my investment during long periods of under-performance”?",LK],
+["I am comfortable investing in a new business venture.",LK],
+["I am confident in my ability to make good financial decisions.",LK]];
+const REV=new Set([4,5,6,7,13]);
+const THEMES=[["Knowledge and experience",[0,4,10,19]],["Comfort with volatility",[1,5,16,17]],["Reaction to losses",[2,13,14,15]],["Return ambition",[3,8,9,11,12,18]],["Liquidity and stability needs",[6,7]]];
+const BANDS=[[20,43,"Low Risk Taker","var(--info)","#3b6ea8","Prefers capital preservation and steady income; short-term falls in value would be distressing. Suits safety and regular-income objectives, with growth assets only in a limited, well-explained role.","20/80 to 100% bonds"],[44,67,"Moderate Risk Taker","var(--ok)","#3f7d4f","Accepts some fluctuation for better long-term returns but values stability. Suits a balanced mix of growth and income assets, with liquidity provisions for short-term goals.","40/60 to 50/50"],[68,92,"High Risk Taker","var(--warn)","#b07a1f","Comfortable with meaningful interim volatility in pursuit of growth and willing to stay invested through declines. Suits growth-led portfolios, provided liquidity and protection needs are met first.","60/40 to 80/20"],[93,140,"Very High Risk Taker","var(--bad)","#b0442f","Seeks maximum growth and accepts large swings and unproven assets. The adviser should check that capacity (income, liquidity, goals and horizon) supports this attitude before acting on it.","80/20 to 100% equities"]];
+const bandOf=s=>BANDS.find(b=>s>=b[0]&&s<=b[1]);
+const pts=(q,j,fix)=>(REV.has(q)&&!(fix&&q===4))?j+1:7-j;
+function bandSvg(score,print){const X=s=>20+(s-20)/120*400;let g=`<svg viewBox="0 0 440 96" role="img" aria-label="${score==null?"Risk tolerance bands 20 to 140":"Score "+score+" of 140"}">`;
+  BANDS.forEach((b,i)=>{g+=`<rect x="${X(i?b[0]-0.5:20)}" y="46" width="${X(i===3?140:b[1]+0.5)-X(i?b[0]-0.5:20)}" height="12" style="fill:${print?b[4]:b[3]};opacity:${print?0.85:0.75}"></rect>`});
+  [[20,"20"],[43.5,"44"],[67.5,"68"],[92.5,"93"],[140,"140"]].forEach(t=>{g+=`<text x="${X(t[0])}" y="74" text-anchor="middle" style="font:11px monospace;fill:#777">${t[1]}</text>`});
+  BANDS.forEach((b,i)=>{g+=`<text x="${(X(i?b[0]-0.5:20)+X(i===3?140:b[1]+0.5))/2}" y="90" text-anchor="middle" style="font:10.5px sans-serif;fill:#777">${b[2].replace(" Risk Taker","")}</text>`});
+  if(score!=null){const b=bandOf(score);g+=`<path d="M${X(score)},42 l-6,-9 h12 z" style="fill:${print?b[4]:b[3]}"></path><text x="${Math.min(390,Math.max(50,X(score)))}" y="26" text-anchor="middle" style="font:700 24px Georgia,serif;fill:${print?"#1d1d1b":"var(--ink)"}">${score}</text>`}
+  return g+"</svg>"}
+const RAD=()=>({first:"",last:"",age:"",adv:"",date:new Date().toISOString().slice(0,10),ans:{},q:0,stage:"start",fix:false,note:""});
+let RA=Object.assign(RAD(),store.get("ra",{}));
+const raName=()=>`${RA.first} ${RA.last}`.trim();
+function raScore(fix){let t=0;RQ.forEach((q,i)=>{if(RA.ans[i]!=null)t+=pts(i,RA.ans[i],fix)});return t}
+function raFlags(){const p=i=>pts(i,RA.ans[i],RA.fix),F=[];
+  if(p(13)<=2&&(p(14)>=6||p(15)>=6))F.push(["Q14 vs Q15/Q16","Agrees both to selling immediately after a fall and to waiting years for a recovery. Discuss what the client would actually do in a downturn."]);
+  if(p(1)>=6&&p(5)<=2)F.push(["Q2 vs Q6","Comfortable with risk in principle, but would feel anxious about negative performance: stated tolerance may overstate behavioural tolerance."]);
+  if(p(10)>=6&&p(0)<=2)F.push(["Q11 vs Q1","Describes themself as an experienced investor but finds financial terms difficult: check experience before offering complex products (4.1.3)."]);
+  const s=raScore(RA.fix),bi=BANDS.indexOf(bandOf(s)),q4=6-RA.ans[3],q4b=q4>=6?3:q4>=4?2:q4>=2?1:0;
+  if(Math.abs(q4b-bi)>=2)F.push(["Q4 vs total score",`Chose “${RQ[3][1][RA.ans[3]]}” although the total places them as a ${bandOf(s)[2]}. Explore the gap before setting an allocation.`]);
+  if(p(7)<=2)F.push(["Q8 liquidity","Expects to sell investments within days in an emergency: make sure an adequate emergency fund (Liquidity Ratio) is in place first."]);
+  return F}
+function raRender(){const st=RA.stage,box=$("#ra-box"),nm=raName();
+  $("#ra-who").textContent=nm?`Client: ${nm}`:"New client";
+  if(st==="start"){box.innerHTML=`<div class="ra-start"><div><div class="eyebrow">Step 1 · client details</div><h3 style="font-size:22px;margin-top:4px">Whose risk tolerance are we assessing?</h3><p style="font-size:14px;color:var(--muted)">Start with the client’s name. The questionnaire takes about 5–10 minutes: 20 questions, seven options each. The client selects the most appropriate option for each.</p></div>
+    <div class="field-row"><div class="field"><label for="ra-first">Client first name *</label><input id="ra-first" data-ra="first" autocomplete="off" value="${esc(RA.first)}"></div><div class="field"><label for="ra-last">Last name *</label><input id="ra-last" data-ra="last" autocomplete="off" value="${esc(RA.last)}"></div></div>
+    <div class="field-row three"><div class="field"><label for="ra-age">Age (optional)</label><input id="ra-age" data-ra="age" inputmode="numeric" value="${esc(RA.age)}"></div><div class="field"><label for="ra-adv">Wealth manager (optional)</label><input id="ra-adv" data-ra="adv" value="${esc(RA.adv)}"></div><div class="field"><label for="ra-date">Date</label><input id="ra-date" data-ra="date" type="date" value="${esc(RA.date)}"></div></div>
+    <div class="callout" style="font-size:13.5px">Client details stay in this browser and in the report you download; nothing is sent anywhere. The AI note, if you ask for one, is drafted from the answers only, without the name.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="ra-begin">Begin assessment →</button>${Object.keys(RA.ans).length?`<button class="btn" id="ra-resume">Continue earlier answers (${Object.keys(RA.ans).length}/20)</button>`:""}<button class="btn ghost" id="ra-demo">Demo: sample client</button></div><p id="ra-err" style="color:var(--bad);font-size:13.5px;margin:0"></p></div>`;return}
+  if(st==="q"){const i=RA.q,q=RQ[i],a=RA.ans[i],n=Object.keys(RA.ans).length;
+    box.innerHTML=`<div class="ra-prog"><span class="mono">Question ${i+1} of 20 · ${n} answered</span><span class="t"><i style="width:${n/20*100}%"></i></span></div>
+     <div class="ra-dots" role="group" aria-label="Jump to question">${RQ.map((x,j)=>`<button data-rj="${j}" class="${RA.ans[j]!=null?"a":""}${j===i?" c":""}" aria-label="Question ${j+1}${RA.ans[j]!=null?", answered":""}">${j+1}</button>`).join("")}</div>
+     <h3 class="ra-q"><span class="mono">Q${i+1}</span>${q[0]}</h3>
+     <div class="ra-opts${q[1]===LK?" lk":""}" role="radiogroup" aria-label="Options for question ${i+1}">${q[1].map((o,j)=>`<button role="radio" aria-checked="${a===j}" class="${a===j?"on":""}" data-ro="${j}"><span class="k">${j+1}</span><span>${o}</span></button>`).join("")}</div>
+     <div class="ra-nav"><button class="btn" id="ra-back">${i?"← Back":"← Client details"}</button><span style="font-size:12.5px;color:var(--muted)">Keys 1–7 select · ← → move</span><button class="btn primary" id="ra-next" ${a==null?"disabled":""}>${n===20&&i===19||n===20?"See the assessment →":i===19?"Finish →":"Next →"}</button></div>`;return}
+  /* result */
+  const s=raScore(RA.fix),s2=raScore(!RA.fix),b=bandOf(s),F=raFlags();
+  box.innerHTML=`<div class="ra-res"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><div><div class="eyebrow">Risk tolerance assessment</div><h3 style="font-size:24px;margin-top:4px">${esc(nm)}</h3><small style="color:var(--muted)">${esc(RA.date)}${RA.age?` · age ${esc(RA.age)}`:""}${RA.adv?` · wealth manager ${esc(RA.adv)}`:""}</small></div><span class="gp big" style="--g:${b[3]}">${b[2]}</span></div>
+   <div class="aqg">${bandSvg(s)}</div>
+   <div class="grid3 g3s"><div class="stat"><small>Total score</small><b>${s} / 140</b><small>range 20–140</small></div><div class="stat"><small>Risk tolerance</small><b style="color:${b[3]}">${b[2]}</b><small>${b[0]}–${b[1]===140?"140":b[1]}</small></div><div class="stat"><small>Average per question</small><b>${(s/20).toFixed(1)} / 7</b><small>4 = neutral</small></div></div>
+   <p style="font-size:14.5px">${b[5]}</p>
+   <div class="eyebrow">Profile by theme (average points, 1 = most risk-averse, 7 = most risk-seeking)</div>
+   <div class="bars">${THEMES.map(t=>{const v=t[1].reduce((a,i)=>a+pts(i,RA.ans[i],RA.fix),0)/t[1].length;return barRow(t[0],(v-1)/6,v>=5.5?"var(--bad)":v>=4?"var(--warn)":v>=2.5?"var(--ok)":"var(--info)",v.toFixed(1))}).join("")}</div>
+   <div class="eyebrow">Points to discuss with the client</div>
+   <div style="display:grid;gap:8px">${F.length?F.map(f=>`<div class="flag"><b>${f[0]}.</b> ${f[1]}</div>`).join(""):`<div class="flag" style="border-left-color:var(--ok);background:var(--ok-soft)">No inconsistencies detected between related answers.</div>`}</div>
+   <label class="ra-fix"><input type="checkbox" id="ra-fix" ${RA.fix?"checked":""}><span>Score Q5 with agreement as risk-seeking (see the review comment). Total ${RA.fix?"as printed":"with the switch on"}: <b>${s2}</b> (${bandOf(s2)[2]}).</span></label>
+   <div class="callout" style="font-size:13.5px">Illustrative equity : bond range for this band, using Q4’s ladder: <b>${b[6]}</b>. This is a starting point for discussion, not a recommendation: the questionnaire is an integral step but only part of the KYCR assessment, and answers are a behavioural indicator, not a guarantee (MCQ 14). Check capacity with the Financial Report Card and the goals.</div>
+   <div id="ra-ai">${RA.note?`<div class="card ai-note"><div class="eyebrow">AI draft · adviser’s note</div>${RA.note.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join("")}</div>`:""}</div>
+   <div class="ra-actions"><button class="btn primary" id="ra-dl">⬇ Download report (HTML)</button><button class="btn" id="ra-print">Print / Save as PDF</button><button class="btn" id="ra-csv">Answers (CSV)</button><button class="btn" id="ra-ai-b">AI: draft adviser’s note</button><button class="btn ghost" id="ra-edit">Edit answers</button><button class="btn ghost" id="ra-new">New client</button></div>
+   <button class="btn sm" data-ask="A client scored ${s} out of 140 on the Chapter 4 risk assessment questionnaire (${b[2]}). Theme averages: ${THEMES.map(t=>t[0]+" "+(t[1].reduce((a,i)=>a+pts(i,RA.ans[i],RA.fix),0)/t[1].length).toFixed(1)).join(", ")}. Explain what this profile means for goal planning and asset allocation, and what else in KYCR I should check before advising." style="justify-self:start">Discuss this profile with the tutor</button>
+   <details><summary style="cursor:pointer;font-size:14px;font-weight:600">All 20 answers and points</summary><div class="tbl-wrap"><table><thead><tr><th>Q</th><th>Answer</th><th>Points</th></tr></thead><tbody>${RQ.map((q,i)=>`<tr><td class="n">Q${i+1}</td><td>${q[1][RA.ans[i]]}</td><td class="n">${pts(i,RA.ans[i],RA.fix)}</td></tr>`).join("")}</tbody></table></div></details></div>`}
+function raGo(stage){RA.stage=stage;store.set("ra",RA);raRender();if(stage!=="start")$("#ra-box").scrollIntoView({block:"nearest"})}
+function raStart(){RA.first=RA.first.trim();RA.last=RA.last.trim();if(!RA.first||!RA.last){$("#ra-err").textContent="Enter the client’s first and last name to begin.";($("#ra-first").value?$("#ra-last"):$("#ra-first")).focus();return false}return true}
+function raPick(j){RA.ans[RA.q]=j;store.set("ra",RA);raRender();setTimeout(()=>{if(RA.stage!=="q")return;const n=Object.keys(RA.ans).length;if(n===20&&RA.q===19){raGo("res");return}if(RA.q<19){RA.q++;raRender();$(".ra-opts button")?.focus()}else{const nx=RQ.findIndex((x,i)=>RA.ans[i]==null);if(nx>=0){RA.q=nx;raRender()}}},220)}
+function raDoc(){const s=raScore(RA.fix),b=bandOf(s),F=raFlags(),nm=raName();
+ return`<div class="rp"><div class="bk">Wealth Management and Financial Planning Analytics · Chapter 4 · Risk Assessment Questionnaire</div><h1>Risk Tolerance Assessment</h1><div class="meta"><span><b>Client:</b> ${esc(nm)}</span>${RA.age?`<span><b>Age:</b> ${esc(RA.age)}</span>`:""}<span><b>Date:</b> ${esc(RA.date)}</span>${RA.adv?`<span><b>Wealth manager:</b> ${esc(RA.adv)}</span>`:""}</div>
+ <h2>Result</h2><div class="big"><div><b>${s}</b> / 140</div><span class="tag" style="background:${b[4]}">${b[2]}</span><div style="flex:1;min-width:220px;font:13px/1.5 Arial,sans-serif">${b[5]}</div></div>${bandSvg(s,1)}
+ <table><tr><th>Score</th><th>Risk tolerance</th></tr>${BANDS.map(x=>`<tr${x===b?' style="background:#f5f2ea;font-weight:700"':""}><td>${x[0]===20?"Below 44":x[1]===140?"Above 92":x[0]+"–"+x[1]}</td><td>${x[2]}</td></tr>`).join("")}</table>
+ <h2>Profile by theme</h2><table><tr><th>Theme</th><th>Questions</th><th>Average points (1–7)</th></tr>${THEMES.map(t=>`<tr><td>${t[0]}</td><td>${t[1].map(i=>"Q"+(i+1)).join(", ")}</td><td>${(t[1].reduce((a,i)=>a+pts(i,RA.ans[i],RA.fix),0)/t[1].length).toFixed(1)}</td></tr>`).join("")}</table>
+ <h2>Points to discuss</h2>${F.length?`<ul>${F.map(f=>`<li><b>${f[0]}.</b> ${f[1]}</li>`).join("")}</ul>`:"<p>No inconsistencies detected between related answers.</p>"}
+ <div class="note">Illustrative equity : bond range for this band (Q4’s ladder): <b>${b[6]}</b>. A starting point for discussion only. This questionnaire is an integral step but only part of the wider KYCR assessment (personal information, financial assessment, goal planning and feasibility); responses are a behavioural indicator, not a guarantee.</div>
+ ${RA.note?`<h2>Adviser’s note (AI draft, reviewed by the wealth manager)</h2>${RA.note.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join("")}`:""}
+ <h2>Responses</h2><table><tr><th>#</th><th>Question</th><th>Answer</th><th>Points</th></tr>${RQ.map((q,i)=>`<tr><td>Q${i+1}</td><td>${q[0]}</td><td>${q[1][RA.ans[i]]}</td><td>${pts(i,RA.ans[i],RA.fix)}</td></tr>`).join("")}</table>
+ <div class="note">Methodology: 20 questions, seven options each, scored 1 (extremely risk-averse) to 7 (extremely risk-seeking); Q5, Q6, Q7, Q8 and Q14 are reverse-scored${RA.fix?", except that Q5 is scored with agreement as risk-seeking (reviewer clarification)":""}. Total 20–140. Bands: below 44 Low, 44–67 Moderate, 68–92 High, above 92 Very High. The responses are intended to help identify investment needs, objectives and risk parameters, which then form the basis of the Investment Objective Confirmation.</div>
+ <div class="sig"><div>Client signature · ${esc(nm)}</div><div>Date</div></div><div class="ft">Generated with the Chapter 4 AI-Enabled Learning Companion, Wealth Management and Financial Planning Analytics.</div></div>`}
+async function raAI(){if(!sample){toast("The AI is not available in this view");return}const btn=$("#ra-ai-b");btn.disabled=true;btn.textContent="Drafting…";
+  const s=raScore(RA.fix),b=bandOf(s);
+  const prompt=`You are a wealth manager's assistant. Draft a short adviser's note (3 short paragraphs, plain text, no headings, no markdown, no names; refer to "the client") interpreting this risk tolerance questionnaire from Chapter 4 (KYCR) of "Wealth Management and Financial Planning Analytics". Scoring: 20 questions, 1 = most risk-averse to 7 = most risk-seeking; total ${s}/140 = ${b[2]} (bands: <44 low, 44-67 moderate, 68-92 high, >92 very high). Theme averages: ${THEMES.map(t=>t[0]+" "+(t[1].reduce((a,i)=>a+pts(i,RA.ans[i],RA.fix),0)/t[1].length).toFixed(1)).join("; ")}. Answers: ${RQ.map((q,i)=>`Q${i+1} "${q[0].slice(0,90)}" -> ${q[1][RA.ans[i]]}`).join(" | ")}. Flags: ${raFlags().map(f=>f[0]+": "+f[1]).join(" ")||"none"}. Paragraph 1: what the profile says. Paragraph 2: tensions to discuss. Paragraph 3: what to check next in KYCR (capacity via the Financial Report Card, goals, liquidity) before setting an allocation. Stress that the questionnaire is a behavioural indicator, not a guarantee.`;
+  try{const r=await sample(prompt,{cache:false});RA.note=(r.text||"").replace(/[#*_`]/g,"").trim();store.set("ra",RA);raRender();toast("Draft added to the report")}catch(e){if(e&&e.code==="not_granted"){sample=null;setAI("off")}toast(e&&e.code==="rate_limited"?"The AI is busy; try again shortly":"Couldn’t draft the note just now");btn.disabled=false;btn.textContent="AI: draft adviser’s note"}}
+$("#ra-box").addEventListener("input",e=>{const t=e.target.closest("[data-ra]");if(t){RA[t.dataset.ra]=t.value;store.set("ra",RA);$("#ra-who").textContent=raName()?`Client: ${raName()}`:"New client";const er=$("#ra-err");if(er)er.textContent=""}else if(e.target.id==="ra-fix"){RA.fix=e.target.checked;store.set("ra",RA);raRender()}});
+$("#ra-box").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const id=t.id;
+  if(id==="ra-begin"){if(raStart()){RA.q=Object.keys(RA.ans).length===20?0:Math.max(0,RQ.findIndex((x,i)=>RA.ans[i]==null));raGo("q");$(".ra-opts button")?.focus()}}
+  else if(id==="ra-resume"){if(raStart()){RA.q=Math.max(0,RQ.findIndex((x,i)=>RA.ans[i]==null));if(Object.keys(RA.ans).length===20)raGo("res");else raGo("q")}}
+  else if(id==="ra-demo"){RA=Object.assign(RAD(),{first:"Sample",last:"Client",age:"38",adv:"",ans:Object.fromEntries([1,2,3,2,3,2,4,3,3,2,3,2,3,5,1,2,3,2,4,2].map((j,i)=>[i,j]))});raGo("res")}
+  else if(t.dataset.ro!=null)raPick(+t.dataset.ro);
+  else if(t.dataset.rj!=null){RA.q=+t.dataset.rj;raRender()}
+  else if(id==="ra-back"){if(RA.q)RA.q--;else{raGo("start");return}raRender()}
+  else if(id==="ra-next"){if(Object.keys(RA.ans).length===20)raGo("res");else{const nx=RQ.findIndex((x,i)=>i>RA.q&&RA.ans[i]==null),any=RQ.findIndex((x,i)=>RA.ans[i]==null);RA.q=nx>=0?nx:any;raRender()}}
+  else if(id==="ra-edit"){RA.q=0;raGo("q")}
+  else if(id==="ra-new"){if(confirm("Start a new client? The current answers will be cleared from this browser (download the report first if you need it).")){RA=RAD();RA.note="";raGo("start");$("#ra-first")?.focus()}}
+  else if(id==="ra-dl")saveFile(`Risk_Tolerance_Assessment_${fileSafe(raName())}_${RA.date}.html`,wrapDoc("Risk Tolerance Assessment · "+raName(),raDoc()));
+  else if(id==="ra-print")printHtml(`<style>${RPCSS.replace(/body\{[^}]*\}/,"")}</style>`+raDoc());
+  else if(id==="ra-csv"){const q=s=>`"${String(s).replace(/"/g,'""')}"`;saveFile(`Risk_Answers_${fileSafe(raName())}.csv`,"Client,Date,Question,Text,Answer,Points\n"+RQ.map((x,i)=>[q(raName()),RA.date,"Q"+(i+1),q(x[0]),q(x[1][RA.ans[i]]),pts(i,RA.ans[i],RA.fix)].join(",")).join("\n")+`\n${q(raName())},${RA.date},Total,,${q(bandOf(raScore(RA.fix))[2])},${raScore(RA.fix)}\n`)}
+  else if(id==="ra-ai-b")raAI()});
+$("#ra-box").addEventListener("keydown",e=>{if(RA.stage!=="q"||e.target.tagName==="INPUT")return;if(/^[1-7]$/.test(e.key)){e.preventDefault();raPick(+e.key-1)}else if(e.key==="ArrowRight"&&RA.ans[RA.q]!=null&&RA.q<19){RA.q++;raRender()}else if(e.key==="ArrowLeft"&&RA.q){RA.q--;raRender()}});
+$("#ra-box").addEventListener("keydown",e=>{if(e.key==="Enter"&&RA.stage==="start"&&e.target.tagName==="INPUT"){e.preventDefault();$("#ra-begin").click()}});
+if(RA.stage==="res"&&Object.keys(RA.ans).length<20)RA.stage="start";
+$("#ra-cmt").innerHTML=C("rq")+C("band")+C("q5")+C("q17");raRender();
+$("#ov-band").innerHTML=bandSvg(null);$("#ra-band-s").innerHTML=bandSvg(null);
+
+/* ================= LOADERS ================= */
+LOADERS.income=k=>{if(k==="raj")IL.set("raj","_");else if(k==="bs")IL.set("bs","_");else if(k==="tp7")IL.set("raj","tp7")};
+LOADERS.ratios=k=>{const m={neha:"cr",aakash:"lq",ravi:"dti",rahul:"ins",arjun:"nw"};if(m[k]){RL.set(m[k],"_");requestAnimationFrame(()=>$("#rl-tabs").scrollIntoView({block:"start"}))}else if(RCP[k]){rcSet(k);requestAnimationFrame(()=>$("#rc-card").scrollIntoView({block:"start"}))}};
+LOADERS.goals=k=>{if(k==="tpm")requestAnimationFrame(()=>$("#tpm-card").scrollIntoView({block:"start"}))};
+/* ================= PRACTICE ================= */
+function renderMCQ(){
+  $("#mcqs").innerHTML=MCQ.map((m,i)=>{const st=mcqState[i];return `<div class="card mcq"><div class="q"><span class="mono" style="color:var(--brass-ink)">Q${i+1}.</span> ${m[0]}</div><div class="opts">${m[1].map((o,j)=>{let cls="";if(st){if(j===m[2])cls="right";else if(j===st.pick)cls="wrong"}return `<button class="opt ${cls}" data-q="${i}" data-o="${j}" ${st?"disabled":""}><span class="l">${"abcd"[j]}</span><span>${o}</span></button>`}).join("")}</div>${st?`<p class="expl">${st.ok?"Correct.":"Answer: ("+"abcd"[m[2]]+")."} ${m[3]}</p>`:""}</div>`}).join("");
+  const right=Object.values(mcqState).filter(v=>v.ok).length;$("#mcq-score").textContent=right+" / "+MCQ.length;
+  $("#strip").innerHTML=MCQ.map((_,i)=>`<i class="${mcqState[i]?(mcqState[i].ok?"r":"w"):""}"></i>`).join("");updateProgress()}
+$("#mcqs").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const i=+b.dataset.q,j=+b.dataset.o;mcqState[i]={pick:j,ok:j===MCQ[i][2]};store.set("mcq",mcqState);renderMCQ()});
+$("#mcq-reset").onclick=()=>{mcqState={};store.set("mcq",mcqState);renderMCQ()};
+renderMCQ();
+let tpqAns=store.get("tpq",{});
+$("#tpq").innerHTML=TPQ.map((t,i)=>`<div class="card" style="display:grid;gap:10px"><p><span class="mono" style="color:var(--brass-ink)">TP${i+1}.</span> ${t[0]}</p><textarea id="tpq-${i}" placeholder="Your answer…">${esc(tpqAns[i]||"")}</textarea><div class="sec-actions"><button class="btn sm primary" data-fb="${i}">Get AI feedback</button><button class="btn sm ghost" data-hint="${i}">Hint</button></div><p class="expl" id="tpq-h-${i}" hidden>${t[1]}</p></div>`).join("");
+$("#tpq").addEventListener("input",e=>{const m=e.target.id.match(/^tpq-(\d+)$/);if(m){tpqAns[m[1]]=e.target.value;store.set("tpq",tpqAns)}});
+$("#tpq").addEventListener("click",e=>{const h=e.target.closest("[data-hint]");if(h){const p=$("#tpq-h-"+h.dataset.hint);p.hidden=!p.hidden;return}
+  const f=e.target.closest("[data-fb]");if(f){const i=+f.dataset.fb,a=$("#tpq-"+i).value.trim();
+   ask(a?`Give feedback on my answer to this chapter question. Score it out of 10, say what is strong, what is missing (name the KYCR dimension, ratio or matrix involved, compute it where numbers are given, grade it against the prudent range, prioritise protective gaps first, and cite sections), and show a model answer outline.\n\nQuestion: ${TPQ[i][0]}\n\nMy answer: ${a}`:`Help me think through this question step by step without giving the full answer away: ${TPQ[i][0]}`)}});
+
+/* ================= AI LAYER ================= */
+let sample=null,aiState="pending";
+function setAI(s){aiState=s;$("#aiDot").className="dot"+(s==="on"?" on":s==="off"?" off":"");
+  $("#aiTxt").textContent=s==="on"?"AI tutor ready":s==="off"?"AI unavailable here · chapter-search mode":"Connecting AI tutor…"}
+(async()=>{try{if(window.claude&&window.claude.use){sample=await window.claude.use("sample")}}catch(e){sample=null}setAI(sample?"on":"off")})();
+setTimeout(()=>{if(aiState==="pending")setAI("off")},12000);
+const errCopy=c=>({not_granted:"The AI tutor wasn't allowed for this page. Chapter-search answers are shown instead.",rate_limited:"The AI tutor is busy. Wait a moment, then ask again.",cancelled:"Stopped."}[c]||"The AI tutor couldn't answer just now. Here is what the chapter says instead.");
+const MODES={explain:"Explain clearly, naming the KYCR dimension, ratio or matrix involved, using the chapter's own cases (Mr Raj, Neha, Aakash, Ravi, Rahul, Arjun, Ms Kavya Reddy, the risk questionnaire) and the reviewer's corrected figures (e.g. the 0.52x DTI ceiling, the reviewed bands). Work any calculation step by step.",socratic:"Teach Socratically: give a small hint, then ask the student one guiding question at a time instead of giving the full answer straight away.",simple:"Explain for a complete beginner, in plain everyday language, avoiding jargon or defining it.",exam:"Answer exam-style: crisp numbered points, key terms in bold, under 150 words."};
+const RULES=()=>`You are the AI Learning Companion for Chapter 4, "Know Your Client Requirements (KYCR)", of the book "Wealth Management and Financial Planning Analytics". You tutor students and practising wealth managers.
+Rules:
+- Ground every answer in the CHAPTER NOTES below and name the section you draw on (e.g. "§4.2.3").
+- If a question goes beyond the chapter, say so briefly, then give careful general guidance labelled "Beyond the chapter".
+- Use ₹ and Indian digit grouping for any figures.
+- Keep answers focused (about 200 words unless asked for more). Use plain Markdown: **bold**, bullet lists, numbered lists. No tables, no headings.
+- This is education, not personalised financial advice.
+- Teaching style: ${MODES[$("input[name=mode]:checked").value]}
+
+CHAPTER NOTES:
+${KNOW}`;
+function md(t){
+  const lines=esc(t).split("\n");let out="",list=null;
+  const inline=s=>s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g,"$1<i>$2</i>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/^#{1,4}\s*/,"");
+  const close=()=>{if(list){out+=`</${list}>`;list=null}};
+  for(const l of lines){let m;
+    if(m=l.match(/^\s*[-*•]\s+(.*)/)){if(list!=="ul"){close();out+="<ul>";list="ul"}out+=`<li>${inline(m[1])}</li>`}
+    else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=="ol"){close();out+="<ol>";list="ol"}out+=`<li>${inline(m[1])}</li>`}
+    else if(l.trim()===""){close()}
+    else{close();out+=`<p>${inline(l)}</p>`}}
+  close();return out}
+function search(q){const words=q.toLowerCase().match(/[a-z₹0-9]{3,}/g)||[];const stop=new Set(["what","the","and","how","does","for","with","this","that","why","are","explain","about","chapter","from","which","when","should","can","you","me","my","is"]);
+  const ws=words.filter(w=>!stop.has(w));if(!ws.length)return[];
+  return CHUNKS.map(c=>{const t=c.t.toLowerCase(),tt=c.sec.title.toLowerCase();let s=0;ws.forEach(w=>{if(t.includes(w))s+=1;if(tt.includes(w))s+=2});return{...c,s}}).filter(c=>c.s>0).sort((a,b)=>b.s-a.s).slice(0,3)}
+function searchAnswer(q,note){const r=search(q);
+  return (note?`<p class="src">${esc(note)}</p>`:"")+(r.length?`<p><b>From the chapter:</b></p>`+r.map(c=>`<p>${esc(c.t)}<br><span class="src">§${c.sec.num} ${esc(c.sec.title)} · <a href="#learn" data-jump="${c.sec.id}">open section</a></span></p>`).join(""):`<p>I couldn't find that in Chapter 4. Try terms like “surplus”, “commitment”, “liquidity”, “DTI”, “insurance”, “Kavya”, “objective matrix” or “risk”.</p>`)}
+let turns=store.get("turns",[]),ctl=null,busy=false;
+const log=$("#log");
+function bubble(role,html){const d=document.createElement("div");d.className="msg "+role;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function renderLog(){log.innerHTML="";bubble("sys",`<p><b>Welcome.</b> I'm your Chapter 4 tutor. Ask about KYCR, any Report Card ratio, the Objective or Time Priority Matrix or risk profiling, give me a client's numbers to grade, or pick a suggestion. Use the <b>Explain</b> buttons in the chapter to send a section here.</p>`);
+  turns.forEach(t=>bubble(t.role==="user"?"me":"ai",t.role==="user"?`<p>${esc(t.content).replace(/\n/g,"<br>")}</p>`:md(t.content)))}
+renderLog();
+const SUGG=["How is KYCR different from KYC?","Why estimate income conservatively and expenses aggressively?","Walk me through Kavya’s report card","How does the DTI ready reckoner work?","Is 10–20x life cover enough? What is a needs-based check?","Explain the Objective Matrix with an example","How do I read a risk questionnaire score of 70?","Quiz me on the Financial Report Card"];
+$("#suggest").innerHTML=SUGG.map(s=>`<button class="chip">${s}</button>`).join("");
+$("#suggest").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c)ask(c.textContent)});
+function ask(q){go("tutor");$("#q").value=q;send()}
+async function send(){
+  const q=$("#q").value.trim();if(!q||busy)return;$("#q").value="";
+  bubble("me",`<p>${esc(q).replace(/\n/g,"<br>")}</p>`);
+  if(!sample){bubble("ai",searchAnswer(q,"AI tutor isn't available in this view, so here are the closest passages from the chapter."));return}
+  busy=true;$("#send").disabled=true;$("#stop").hidden=false;
+  const b=bubble("ai",`<span class="thinking"><i></i><i></i><i></i></span>`);
+  const hist=turns.slice(-8);
+  const input=[{role:"user",content:RULES()+"\n\n---\nStudent: "+(hist.length?hist[0].content:q)},...hist.slice(1)];
+  if(hist.length)input.push({role:"user",content:q});
+  ctl=new AbortController();
+  try{
+    const {text}=await sample(input,{cache:false,signal:ctl.signal,onText:({text})=>{b.innerHTML=md(text);log.scrollTop=log.scrollHeight}});
+    b.innerHTML=md(text);
+    turns.push({role:"user",content:q},{role:"assistant",content:text});turns=turns.slice(-12);
+    if(turns[0]&&turns[0].role!=="user")turns.shift();
+    store.set("turns",turns);
+  }catch(e){
+    if(e&&e.code==="cancelled"&&e.text){b.innerHTML=md(e.text)+`<p class="src">Stopped.</p>`}
+    else{b.innerHTML=searchAnswer(q,errCopy(e&&e.code))}
+    if(e&&e.code==="not_granted"){sample=null;setAI("off")}
+  }finally{busy=false;$("#send").disabled=false;$("#stop").hidden=true}
+}
+$("#composer").addEventListener("submit",e=>{e.preventDefault();send()});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("#stop").onclick=()=>ctl&&ctl.abort();
+$("#clear").onclick=()=>{turns=[];store.set("turns",turns);renderLog()};
+async function aiQuiz(sec){
+  const box=$("#ai-quiz");
+  if(!sample){box.innerHTML=`<div class="card"><p>AI-generated questions need the AI tutor, which isn't available in this view. The chapter MCQs below still work.</p></div>`;return}
+  box.innerHTML=`<div class="card"><span class="thinking"><i></i><i></i><i></i></span> Writing a fresh question${sec?` on §${sec.num} ${esc(sec.title)}`:""}…</div>`;
+  box.scrollIntoView({behavior:"smooth",block:"start"});
+  try{
+    const focus=sec?`Focus on section ${sec.num} "${sec.title}".`:"Pick any concept from the chapter, preferably an applied client scenario.";
+    const seed=Math.random().toString(36).slice(2,7);
+    const q=await sample.json(`Write ONE new multiple-choice question testing understanding of the chapter notes below. ${focus} Prefer applied client scenarios with numbers, asking which ratio, matrix or KYCR dimension applies and what the wealth manager should do. It must differ from the chapter's own MCQs. Variation seed: ${seed}.
+Return JSON only: {"question": string, "options": [4 strings], "answer": index 0-3, "explanation": string under 60 words citing the section number}.
+
+CHAPTER NOTES:
+${KNOW}`,{cache:false,modelTier:"quick"});
+    if(!q||!Array.isArray(q.options)||q.options.length<2)throw{code:"bad"};
+    box.innerHTML=`<div class="card mcq" style="border-color:var(--brass)"><span class="tag" style="justify-self:start">AI-generated${sec?" · §"+esc(sec.num):""}</span><div class="q">${esc(q.question)}</div><div class="opts">${q.options.map((o,j)=>`<button class="opt" data-ai="${j}"><span class="l">${"abcd"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div><p class="expl" hidden id="ai-ex">${esc(q.explanation||"")}</p><div class="sec-actions"><button class="btn sm" id="ai-next">Another question</button></div></div>`;
+    $$("[data-ai]",box).forEach(b=>b.onclick=()=>{$$("[data-ai]",box).forEach((x,j)=>{x.disabled=true;if(j===+q.answer)x.classList.add("right");else if(x===b)x.classList.add("wrong")});$("#ai-ex").hidden=false});
+    $("#ai-next").onclick=()=>aiQuiz(sec);
+  }catch(e){box.innerHTML=`<div class="card"><p>${e&&e.code==="rate_limited"?"The AI is busy. Try again in a moment.":"Couldn't generate a question just now."} The chapter MCQs below are ready.</p></div>`;if(e&&e.code==="not_granted"){sample=null;setAI("off")}}
+}
+$("#mcq-new").onclick=()=>aiQuiz(null);
+
+/* ================= ROUTER ================= */
+const VIEWS=["overview","learn","income","ratios","goals","risk","practice","tutor"];
+function go(v){if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);show(v)}
+function show(v){if(!VIEWS.includes(v))v="overview";
+  VIEWS.forEach(x=>$("#v-"+x).hidden=x!==v);
+  $$("#navLinks a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $(`#navLinks a[data-v="${v}"]`)?.scrollIntoView({block:"nearest",inline:"center"});
+  if(TOOLS.includes(v)){visited.add(v);store.set("visited",[...visited])}
+  updateProgress();
+  const navTop=$(".nav").getBoundingClientRect().top+scrollY;if(scrollY>navTop)scrollTo({top:navTop});
+  if(v==="tutor")setTimeout(()=>log.scrollTop=log.scrollHeight,0)}
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||"overview");
+
+/* ================= GUILLOCHÉ ================= */
+const cv=$("#guilloche"),cx=cv.getContext("2d");let W=0,H=0,ph=0;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function rose(x0,y0,R,r,d,col,lw,a,rot){cx.beginPath();const end=Math.PI*2*r/gcd(R,r)+0.01;for(let t=0;t<=end;t+=0.012){const x=(R-r)*Math.cos(t)+d*Math.cos((R-r)/r*t+rot),y=(R-r)*Math.sin(t)-d*Math.sin((R-r)/r*t+rot);t===0?cx.moveTo(x0+x*a,y0+y*a):cx.lineTo(x0+x*a,y0+y*a)}cx.strokeStyle=col;cx.lineWidth=lw;cx.stroke()}
+function draw(){cx.clearRect(0,0,W,H);const x0=W*(W<760?0.82:0.66),y0=H*0.5,s=Math.min(W,H*1.6)/520;
+  rose(x0,y0,90,30,62,"rgba(226,183,98,.28)",1,s*1.25,ph);
+  rose(x0,y0,82,26,54,"rgba(160,210,185,.18)",1,s*1.25,-ph*1.3);
+  rose(x0,y0,98,22,68,"rgba(226,183,98,.14)",.8,s*1.6,ph*.7);
+  for(let k=0;k<5;k++){cx.beginPath();for(let x=0;x<=W;x+=4){const y=H-18-k*7+Math.sin(x/38+ph*2+k)*4*Math.sin(x/170+k);x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.strokeStyle=`rgba(226,183,98,${.08+k*.025})`;cx.lineWidth=.8;cx.stroke()}}
+function loop(){ph+=0.0016;draw();if(!document.hidden)requestAnimationFrame(loop)}
+size();draw();addEventListener("resize",()=>{size();draw()});
+if(!still){requestAnimationFrame(loop);document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestAnimationFrame(loop)})}
+updateProgress();
+})();
+</script>
+
+
+</body>
+</html>
