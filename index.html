@@ -1120,6 +1120,7 @@ function mountLab(tabs,body,DEF,key){let st=Object.assign({k:Object.keys(DEF)[0]
       ${d.intro?`<p style="font-size:14.5px">${d.intro}</p>`:""}<div class="dl"><div class="form" style="display:grid;gap:12px">${rows.join("")}</div><div style="display:grid;gap:12px;min-width:0"><div class="grid3" id="${id("st")}"></div><div class="lc"><div id="${id("ch")}"></div><div class="legend" id="${id("lg")}"></div></div></div></div>
       <div class="steps2" id="${id("sp")}"></div><div class="tbl-wrap" id="${id("tw")}"><table id="${id("tb")}"></table></div><div class="callout" id="${id("nt")}"></div><div id="${id("cm")}"></div></div>`;calc()}
   function calc(){const k=st.k,d=DEF[k],v=vals(k),R=d.c(v),isB=JSON.stringify(v)===JSON.stringify(dflt(k));
+    window.WMTracker&&WMTracker.result("lab:"+k,{stats:R.st.map(s=>[s[0],String(s[1]).replace(/<[^>]*>/g,"")])});
     $("#"+id("st")).innerHTML=R.st.map(s=>`<div class="stat"><small>${s[0]}</small><b${s[3]?` style="color:${s[3]}"`:""}>${s[1]}</b>${s[2]?`<small>${s[2]}</small>`:""}</div>`).join("");
     if(R.ch){lineChart2($("#"+id("ch")),R.ch[0],R.ch[1]);$("#"+id("lg")).innerHTML=leg(R.ch[0])}else{$("#"+id("ch")).innerHTML="";$("#"+id("lg")).innerHTML=""}
     $("#"+id("sp")).innerHTML=R.sp.map(x=>`<div>${x}</div>`).join("");
@@ -1232,6 +1233,7 @@ function rcCalc(){const R=reportCard(RC),P=plan(R),isK=JSON.stringify(RC)===JSON
   $("#rc-tab").innerHTML=`<thead><tr><th>Ratio</th><th>Result</th><th>Prudent range</th><th>Grade</th><th>What it tells you</th></tr></thead><tbody>${R.map(r=>`<tr><td><b>${r.n}</b></td><td class="n"><b>${r.v}</b></td><td>${r.r}</td><td>${pill(r.g)}</td><td>${r.w}</td></tr>`).join("")}</tbody>`;
   $("#rc-plan").innerHTML=P.map(([h,r])=>`<li><b>${h} · ${r.n} (${r.v}).</b> ${r.a}</li>`).join("");
   const nb=R.filter(r=>!r.g.startsWith("Pass")).length;
+  window.WMTracker&&WMTracker.result("report-card",{preset:rcP,ratios:R.map(r=>[r.n,String(r.v),r.g])});
   $("#rc-note").innerHTML=(isK?"<b>Matches the book:</b> 67.9% Monitor, 3 months Pass (3.16), 0.71x Caution against ~0.52x, 8.93x Monitor, 87.4% Pass; priorities insurance, then DTI, then commitments. ":"")+`${5-nb} pass${5-nb===1?"":"es"} and ${nb} flag${nb===1?"":"s"}. Protective subjects (insurance, liquidity) come before growth subjects, because a shortfall there exposes the household to immediate risk.`;
   store.set("rc",RC);store.set("rcp",rcP)}
 const rcSet=k=>{RC=Object.assign({},RCP[k][1]);rcP=k;rcForm()};
@@ -1274,6 +1276,7 @@ function gDraw(){$("#g-rows").innerHTML=GL.map((g,i)=>`<div class="grow"><input 
 function gCalc(){const cells=Array.from({length:9},()=>[]);GL.forEach(g=>{if(g[0])cells[ORD(+g[1]||0,g[2])-1].push(g)});
   $("#tpm").innerHTML=`<div class="omh"></div>${["Short ≤1 yr","Medium 1–3 yrs","Long &gt;3 yrs"].map(h=>`<div class="omh">${h}</div>`).join("")}`+["H","M","L"].map((p,pi)=>`<div class="omh r">${{H:"High",M:"Moderate",L:"Low"}[p]}</div>`+[0,1,2].map(h=>{const n=pi*3+h+1,c=cells[n-1];return`<div class="tpc${c.length?" on":""}"><span class="mono">${["S","M","L"][h]}T${p} · ${n}</span>${c.map(g=>`<b>${esc(g[0])}</b>`).join("")}</div>`}).join("")).join("");
   const s=GL.filter(g=>g[0]).map(g=>[ORD(+g[1]||0,g[2]),g]).sort((a,b)=>a[0]-b[0]||a[1][1]-b[1][1]);
+  window.WMTracker&&WMTracker.result("goals",{order:s.map(([o,g])=>CODE(+g[1]||0,g[2])+" "+String(g[0]).slice(0,60))});
   $("#g-order").innerHTML=s.map(([o,g])=>`<li><span class="mono">${CODE(+g[1]||0,g[2])}</span> <b>${esc(g[0])}</b> <small>in ${g[1]} yr${+g[1]===1?"":"s"}</small></li>`).join("");store.set("goals",GL)}
 $("#g-rows").addEventListener("input",e=>{const t=e.target.closest("[data-g]");if(!t)return;const g=GL[+t.dataset.g],k=+t.dataset.k;g[k]=k===1?parse(t.value):t.value;gCalc()});
 $("#v-goals").addEventListener("click",e=>{const x=e.target.closest("[data-gx]");if(x){GL.splice(+x.dataset.gx,1);gDraw()}else if(e.target.id==="g-add"){GL.push(["New goal",2,"M"]);gDraw()}else if(e.target.id==="g-reset"){GL=GD();gDraw()}});
@@ -1340,6 +1343,7 @@ function raRender(){const st=RA.stage,box=$("#ra-box"),nm=raName();
      <div class="ra-nav"><button class="btn" id="ra-back">${i?"← Back":"← Client details"}</button><span style="font-size:12.5px;color:var(--muted)">Keys 1–7 select · ← → move</span><button class="btn primary" id="ra-next" ${a==null?"disabled":""}>${n===20&&i===19||n===20?"See the assessment →":i===19?"Finish →":"Next →"}</button></div>`;return}
   /* result */
   const s=raScore(RA.fix),s2=raScore(!RA.fix),b=bandOf(s),F=raFlags();
+  window.WMTracker&&WMTracker.result("risk",{score:s,band:b[2],flags:F.length,answered:Object.keys(RA.ans).length});
   box.innerHTML=`<div class="ra-res"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><div><div class="eyebrow">Risk tolerance assessment</div><h3 style="font-size:24px;margin-top:4px">${esc(nm)}</h3><small style="color:var(--muted)">${esc(RA.date)}${RA.age?` · age ${esc(RA.age)}`:""}${RA.adv?` · wealth manager ${esc(RA.adv)}`:""}</small></div><span class="gp big" style="--g:${b[3]}">${b[2]}</span></div>
    <div class="aqg">${bandSvg(s)}</div>
    <div class="grid3 g3s"><div class="stat"><small>Total score</small><b>${s} / 140</b><small>range 20–140</small></div><div class="stat"><small>Risk tolerance</small><b style="color:${b[3]}">${b[2]}</b><small>${b[0]}–${b[1]===140?"140":b[1]}</small></div><div class="stat"><small>Average per question</small><b>${(s/20).toFixed(1)} / 7</b><small>4 = neutral</small></div></div>
@@ -1534,4 +1538,4 @@ if(!still){requestAnimationFrame(loop);document.addEventListener("visibilitychan
 updateProgress();
 })();
 </script>
-
+<script src="https://wm-teacher-dashboard.vercel.app/wm-tracker.js" data-chapter="4" defer></script>
